@@ -1,0 +1,19 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", nodesep=.23, ranksep=.48, pad=.1]
+node [shape=record,fontname="DejaVu Sans",fontsize=10,color="#26374a",style=filled,fillcolor="#f4f7fa"]
+edge [color="#26374a",fontname="DejaVu Sans",fontsize=9]
+Registry [label="{Registry|+ head : Entry*\l+ count : int\l}"]
+Entry [label="{Entry|+ name, type\l+ next : Entry*\l+ arr, fl, dl, st, q, ht, tr\l}"]
+Array [label="{Array|- data, size, capacity\l|+ addAtEnd(), addAtIndex()\l+ get(), replace(), removeAt()\l+ getSize(), values()\l}"]
+SList [label="{SList|- head, tail, size\l|+ addHead(), addTail()\l+ removeByValue()\l+ searchByValue(), values()\l}"]
+DList [label="{DList|- head, tail, size\l|+ addHead(), addTail()\l+ removeByValue()\l+ printBackward()\l}"]
+Stack [label="{Stack|- top, size\l|+ push(), pop(), peek()\l+ getSize(), values()\l}"]
+Queue [label="{Queue|- front, rear, size\l|+ push(), pop(), getFront()\l+ getSize(), values()\l}"]
+Hash [label="{HashTable|- table, capacity, method\l- size, collisions\l|+ insert(), search(), get()\l+ remove(), items()\l}"]
+Tree [label="{CompleteBinaryTree|- root, size\l|+ insert(), search(), remove()\l+ isComplete(), clear()\l+ getElements()\l}"]
+Registry -> Entry [dir=both,arrowtail=diamond,arrowhead=none,label="0..*"]
+Entry -> {Array SList DList Stack Queue Hash Tree} [dir=both,arrowtail=diamond,arrowhead=none]
+{rank=same; Array SList DList Stack}
+{rank=same; Queue Hash Tree}
+Array -> Queue [style=invis]; SList -> Hash [style=invis]; DList -> Tree [style=invis]
+}

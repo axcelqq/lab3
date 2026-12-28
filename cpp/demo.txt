@@ -1,0 +1,7 @@
+T_t1 : 50,30,70
+Q_q1 : 100
+L_l1 : Banana
+M_m1 : 10,20
+F_f1 : Apple
+S_s1 : 50
+H_h1 : key=value

@@ -1,0 +1,6 @@
+M_m1 : 10,20,10,20
+F_f1 : Apple,Apple
+L_l1 : Banana,Banana
+S_s1 : 50,50
+Q_q1 : 100,100
+H_h1 : key,value

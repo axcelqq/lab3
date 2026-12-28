@@ -1,0 +1,7 @@
+Array: 5.71488 ns/pair (100000 repetitions)
+SList: 16.5142 ns/pair (100000 repetitions)
+DList: 17.1963 ns/pair (100000 repetitions)
+Stack: 17.1164 ns/pair (100000 repetitions)
+Queue: 21.1436 ns/pair (100000 repetitions)
+HashTable: 23.7889 ns/pair (100000 repetitions)
+Tree: 22.6307 ns/pair (100000 repetitions)

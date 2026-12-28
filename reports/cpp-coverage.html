@@ -1,0 +1,1642 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Покрытие C++</title>
+<style>body{font:16px system-ui;max-width:1100px;margin:40px auto;padding:0 20px;color:#18324a}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}pre{overflow:auto;background:#f5f7fa;padding:12px;font-size:13px}pre span{display:block}.hit{background:#dcf7de}.miss{background:#ffd9d9}.neutral{color:#556575}a{color:#1454a0}h1{margin-bottom:0}</style>
+<h1>Покрытие кода C++</h1><h2>95.98% — 1170 из 1219 строк</h2>
+<p>Источник: реальные счётчики GCC/gcov. Учтены все исполняемые строки собственного кода C++ (включая main, storage, registry и исполняемые строки заголовков). Тесты и системные заголовки исключены. Зелёный — выполнено, красный — не выполнено. Это покрытие строк, не ветвей.</p>
+<table><tr><th>Файл</th><th>Строки</th><th>Покрытие</th></tr><tr><td><a href="#array.cpp">array.cpp</a></td><td>56/56</td><td>100.00%</td></tr><tr><td><a href="#binary_storage.cpp">binary_storage.cpp</a></td><td>80/85</td><td>94.12%</td></tr><tr><td><a href="#complete_binary_tree.cpp">complete_binary_tree.cpp</a></td><td>142/143</td><td>99.30%</td></tr><tr><td><a href="#complete_binary_tree.h">complete_binary_tree.h</a></td><td>3/3</td><td>100.00%</td></tr><tr><td><a href="#dlist.cpp">dlist.cpp</a></td><td>119/121</td><td>98.35%</td></tr><tr><td><a href="#hash_table.cpp">hash_table.cpp</a></td><td>96/100</td><td>96.00%</td></tr><tr><td><a href="#main.cpp">main.cpp</a></td><td>320/351</td><td>91.17%</td></tr><tr><td><a href="#queue.cpp">queue.cpp</a></td><td>36/37</td><td>97.30%</td></tr><tr><td><a href="#registry.cpp">registry.cpp</a></td><td>36/36</td><td>100.00%</td></tr><tr><td><a href="#registry.h">registry.h</a></td><td>3/3</td><td>100.00%</td></tr><tr><td><a href="#slist.cpp">slist.cpp</a></td><td>131/132</td><td>99.24%</td></tr><tr><td><a href="#stack.cpp">stack.cpp</a></td><td>32/33</td><td>96.97%</td></tr><tr><td><a href="#storage.cpp">storage.cpp</a></td><td>116/119</td><td>97.48%</td></tr></table><h2 id="array.cpp">array.cpp — 100.00%</h2><pre><span class="neutral">   1        - | #include &quot;array.h&quot;</span>
+<span class="neutral">   2        - | #include &lt;utility&gt;</span>
+<span class="hit">   3    3135* | Array::Array(int cap) : data(new std::string[cap &gt; 0 ? cap : 0]), size(0), capacity(cap &gt; 0 ? cap : 0) {}</span>
+<span class="hit">   4     3141 | Array::~Array() { delete[] data; }</span>
+<span class="hit">   5        2 | Array::Array(const Array&amp; other)</span>
+<span class="hit">   6       8* |     : data(new std::string[other.capacity]), size(other.size), capacity(other.capacity) {</span>
+<span class="hit">   7        6 |     for (int i = 0; i &lt; size; ++i) data[i] = other.data[i];</span>
+<span class="hit">   8        2 | }</span>
+<span class="hit">   9        2 | Array&amp; Array::operator=(const Array&amp; other) {</span>
+<span class="hit">  10        2 |     if (this == &amp;other) return *this;</span>
+<span class="hit">  11        1 |     Array copy(other);</span>
+<span class="hit">  12        1 |     return *this = std::move(copy);</span>
+<span class="hit">  13        1 | }</span>
+<span class="hit">  14        1 | Array::Array(Array&amp;&amp; other) noexcept</span>
+<span class="hit">  15        1 |     : data(other.data), size(other.size), capacity(other.capacity) {</span>
+<span class="hit">  16        1 |     other.data = nullptr;</span>
+<span class="hit">  17        1 |     other.size = 0;</span>
+<span class="hit">  18        1 |     other.capacity = 0;</span>
+<span class="hit">  19        1 | }</span>
+<span class="hit">  20        3 | Array&amp; Array::operator=(Array&amp;&amp; other) noexcept {</span>
+<span class="hit">  21        3 |     if (this == &amp;other) return *this;</span>
+<span class="hit">  22        5 |     delete[] data;</span>
+<span class="hit">  23        2 |     data = other.data;</span>
+<span class="hit">  24        2 |     size = other.size;</span>
+<span class="hit">  25        2 |     capacity = other.capacity;</span>
+<span class="hit">  26        2 |     other.data = nullptr;</span>
+<span class="hit">  27        2 |     other.size = 0;</span>
+<span class="hit">  28        2 |     other.capacity = 0;</span>
+<span class="hit">  29        2 |     return *this;</span>
+<span class="neutral">  30        - | }</span>
+<span class="hit">  31       20 | void Array::addAtEnd(const std::string&amp; val) {</span>
+<span class="hit">  32       20 |     if (size &gt;= capacity) return;</span>
+<span class="hit">  33       18 |     data[size++] = val;</span>
+<span class="neutral">  34        - | }</span>
+<span class="hit">  35        4 | void Array::addAtIndex(int idx, const std::string&amp; val) {</span>
+<span class="hit">  36        4 |     if (idx &lt; 0 || idx &gt; size || size &gt;= capacity) return;</span>
+<span class="hit">  37        4 |     for (int i = size; i &gt; idx; --i) data[i] = data[i - 1];</span>
+<span class="hit">  38        2 |     data[idx] = val;</span>
+<span class="hit">  39        2 |     ++size;</span>
+<span class="neutral">  40        - | }</span>
+<span class="hit">  41        8 | std::string Array::get(int idx) const {</span>
+<span class="hit">  42       18 |     return (idx &gt;= 0 &amp;&amp; idx &lt; size) ? data[idx] : &quot;&quot;;</span>
+<span class="neutral">  43        - | }</span>
+<span class="hit">  44        3 | void Array::removeAt(int idx) {</span>
+<span class="hit">  45        3 |     if (idx &lt; 0 || idx &gt;= size) return;</span>
+<span class="hit">  46        3 |     for (int i = idx; i &lt; size - 1; ++i) data[i] = data[i + 1];</span>
+<span class="hit">  47        2 |     --size;</span>
+<span class="neutral">  48        - | }</span>
+<span class="hit">  49        4 | void Array::replace(int idx, const std::string&amp; val) {</span>
+<span class="hit">  50        4 |     if (idx &gt;= 0 &amp;&amp; idx &lt; size) data[idx] = val;</span>
+<span class="hit">  51        4 | }</span>
+<span class="hit">  52        3 | int Array::getSize() const { return size; }</span>
+<span class="hit">  53        3 | void Array::print(std::ostream&amp; os) const {</span>
+<span class="hit">  54        8 |     for (int i = 0; i &lt; size; ++i) os &lt;&lt; data[i] &lt;&lt; &quot; &quot;;</span>
+<span class="hit">  55        3 |     os &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit">  56        3 | }</span>
+<span class="hit">  57       15 | std::vector&lt;std::string&gt; Array::values() const {</span>
+<span class="hit">  58       15 |     if (size == 0) return {};</span>
+<span class="hit">  59       26 |     return std::vector&lt;std::string&gt;(data, data + size);</span>
+<span class="neutral">  60        - | }</span>
+<span class="hit">  61        1 | void Array::loadValues(const std::vector&lt;std::string&gt;&amp; vals) {</span>
+<span class="hit">  62        1 |     size = 0;</span>
+<span class="hit">  63        5 |     for (const auto&amp; v : vals) addAtEnd(v);</span>
+<span class="hit">  64        1 | }</span></pre><h2 id="binary_storage.cpp">binary_storage.cpp — 94.12%</h2><pre><span class="neutral">   1        - | #include &quot;binary_storage.h&quot;</span>
+<span class="neutral">   2        - | #include &lt;cstdint&gt;</span>
+<span class="neutral">   3        - | #include &lt;fstream&gt;</span>
+<span class="neutral">   4        - | #include &lt;stdexcept&gt;</span>
+<span class="neutral">   5        - | #include &lt;cstring&gt;</span>
+<span class="neutral">   6        - | </span>
+<span class="neutral">   7        - | namespace {</span>
+<span class="neutral">   8        - | const uint32_t limit = 1000000;</span>
+<span class="hit">   9       26 | void writeNumber(std::ostream&amp; out, uint32_t n) {</span>
+<span class="neutral">  10        - |     // Portable little-endian 32-bit integer.</span>
+<span class="hit">  11      130 |     for (int i = 0; i &lt; 4; ++i) out.put(static_cast&lt;char&gt;((n &gt;&gt; (8*i)) &amp; 255));</span>
+<span class="hit">  12       26 | }</span>
+<span class="hit">  13       26 | uint32_t readNumber(std::istream&amp; in) {</span>
+<span class="hit">  14       26 |     uint32_t n = 0;</span>
+<span class="hit">  15      130 |     for (int i = 0; i &lt; 4; ++i) {</span>
+<span class="hit">  16      104 |         int c = in.get();</span>
+<span class="hit">  17     104* |         if (c == EOF) throw std::runtime_error(&quot;truncated file&quot;);</span>
+<span class="hit">  18      104 |         n |= static_cast&lt;uint32_t&gt;(c) &lt;&lt; (8*i);</span>
+<span class="neutral">  19        - |     }</span>
+<span class="hit">  20      26* |     if (n &gt; limit) throw std::runtime_error(&quot;length limit&quot;);</span>
+<span class="hit">  21       26 |     return n;</span>
+<span class="neutral">  22        - | }</span>
+<span class="hit">  23       18 | void writeString(std::ostream&amp; out, const std::string&amp; value) {</span>
+<span class="hit">  24       18 |     writeNumber(out, static_cast&lt;uint32_t&gt;(value.size()));</span>
+<span class="hit">  25       18 |     out.write(value.data(), value.size());</span>
+<span class="hit">  26       18 | }</span>
+<span class="hit">  27       18 | std::string readString(std::istream&amp; in) {</span>
+<span class="hit">  28       18 |     std::string value(readNumber(in), &#x27;\0&#x27;);</span>
+<span class="hit">  29      18* |     if (!value.empty() &amp;&amp; !in.read(&amp;value[0],value.size()))</span>
+<span class="miss">  30    ##### |         throw std::runtime_error(&quot;truncated string&quot;);</span>
+<span class="hit">  31       18 |     return value;</span>
+<span class="miss">  32    ===== | }</span>
+<span class="neutral">  33        - | }</span>
+<span class="hit">  34        2 | bool saveBinary(const char* filename, Registry&amp; r) {</span>
+<span class="hit">  35        2 |     std::ofstream out(filename,std::ios::binary);</span>
+<span class="hit">  36        2 |     if (!out) return false;</span>
+<span class="hit">  37        1 |     out.write(&quot;DSB1&quot;,4);</span>
+<span class="hit">  38        1 |     writeNumber(out,r.count);</span>
+<span class="hit">  39        8 |     for (Entry* e=r.head;e;e=e-&gt;next) {</span>
+<span class="hit">  40        7 |         out.put(e-&gt;type);</span>
+<span class="hit">  41        7 |         writeString(out,e-&gt;name);</span>
+<span class="hit">  42        7 |         std::vector&lt;std::string&gt; values;</span>
+<span class="hit">  43        7 |         switch (e-&gt;type) {</span>
+<span class="hit">  44        1 |             case &#x27;M&#x27;: values=e-&gt;arr.values(); break;</span>
+<span class="hit">  45        1 |             case &#x27;F&#x27;: values=e-&gt;fl.values(); break;</span>
+<span class="hit">  46        1 |             case &#x27;L&#x27;: values=e-&gt;dl.values(); break;</span>
+<span class="hit">  47        2 |             case &#x27;S&#x27;: values=e-&gt;st.values(); values=std::vector&lt;std::string&gt;(values.rbegin(),values.rend()); break;</span>
+<span class="hit">  48        1 |             case &#x27;Q&#x27;: values=e-&gt;q.values(); break;</span>
+<span class="hit">  49        1 |             case &#x27;T&#x27;: values=e-&gt;tr.getElements(); break;</span>
+<span class="hit">  50        1 |             case &#x27;H&#x27;:</span>
+<span class="hit">  51        2 |                 for (const auto&amp; pair:e-&gt;ht.items()) {</span>
+<span class="hit">  52        1 |                     values.push_back(pair.first); values.push_back(pair.second);</span>
+<span class="hit">  53        1 |                 }</span>
+<span class="hit">  54        1 |                 break;</span>
+<span class="miss">  55    ##### |             default: return false;</span>
+<span class="neutral">  56        - |         }</span>
+<span class="hit">  57        7 |         writeNumber(out,static_cast&lt;uint32_t&gt;(values.size()));</span>
+<span class="hit">  58       18 |         for(const auto&amp; v:values) writeString(out,v);</span>
+<span class="hit">  59        7 |     }</span>
+<span class="hit">  60        1 |     return static_cast&lt;bool&gt;(out);</span>
+<span class="hit">  61        2 | }</span>
+<span class="hit">  62        3 | bool loadBinary(const char* filename, Registry&amp; r) {</span>
+<span class="hit">  63        3 |     std::ifstream in(filename,std::ios::binary);</span>
+<span class="hit">  64        3 |     if (!in) return false;</span>
+<span class="hit">  65        2 |     Registry tmp; regInit(tmp);</span>
+<span class="neutral">  66        - |     try {</span>
+<span class="neutral">  67        - |         char magic[4];</span>
+<span class="hit">  68        2 |         if (!in.read(magic,4) || std::memcmp(magic,&quot;DSB1&quot;,4)!=0)</span>
+<span class="hit">  69        1 |             throw std::runtime_error(&quot;incorrect format&quot;);</span>
+<span class="hit">  70        1 |         uint32_t count=readNumber(in);</span>
+<span class="hit">  71        8 |         for(uint32_t i=0;i&lt;count;++i) {</span>
+<span class="hit">  72        7 |             int type=in.get();</span>
+<span class="hit">  73        7 |             if (type==EOF || !std::strchr(&quot;MFLSQTH&quot;,type) || type==0)</span>
+<span class="miss">  74    ##### |                 throw std::runtime_error(&quot;incorrect type&quot;);</span>
+<span class="hit">  75        7 |             std::string name=readString(in);</span>
+<span class="hit">  76       7* |             if(name.empty() || name.size()&gt;63 || name.find(&#x27;\0&#x27;)!=std::string::npos || regFind(tmp,name.c_str()))</span>
+<span class="miss">  77    ##### |                 throw std::runtime_error(&quot;incorrect name&quot;);</span>
+<span class="hit">  78        7 |             Entry* e=regCreate(tmp,name.c_str(),static_cast&lt;char&gt;(type));</span>
+<span class="hit">  79        7 |             uint32_t n=readNumber(in);</span>
+<span class="hit">  80       7* |             if(type==&#x27;H&#x27; &amp;&amp; n%2) throw std::runtime_error(&quot;incorrect hash items&quot;);</span>
+<span class="hit">  81       17 |             for(uint32_t j=0;j&lt;n;++j) {</span>
+<span class="hit">  82       10 |                 std::string v=readString(in);</span>
+<span class="hit">  83       10 |                 switch(type) {</span>
+<span class="hit">  84        1 |                     case &#x27;M&#x27;: e-&gt;arr.addAtEnd(v); break;</span>
+<span class="hit">  85        1 |                     case &#x27;F&#x27;: e-&gt;fl.addTail(v); break;</span>
+<span class="hit">  86        1 |                     case &#x27;L&#x27;: e-&gt;dl.addTail(v); break;</span>
+<span class="hit">  87        2 |                     case &#x27;S&#x27;: e-&gt;st.push(v); break;</span>
+<span class="hit">  88        1 |                     case &#x27;Q&#x27;: e-&gt;q.push(v); break;</span>
+<span class="hit">  89        3 |                     case &#x27;T&#x27;: e-&gt;tr.insert(v); break;</span>
+<span class="hit">  90        1 |                     case &#x27;H&#x27;: e-&gt;ht.insert(v,readString(in)); ++j; break;</span>
+<span class="neutral">  91        - |                 }</span>
+<span class="hit">  92       10 |             }</span>
+<span class="hit">  93        7 |         }</span>
+<span class="hit">  94       1* |         if(in.peek()!=EOF) throw std::runtime_error(&quot;extra data&quot;);</span>
+<span class="hit">  95        1 |     } catch (const std::exception&amp;) {</span>
+<span class="hit">  96        1 |         regFree(tmp);</span>
+<span class="hit">  97        1 |         return false;</span>
+<span class="hit">  98        1 |     }</span>
+<span class="hit">  99        1 |     regFree(r); r=tmp;</span>
+<span class="hit"> 100        1 |     return true;</span>
+<span class="hit"> 101        3 | }</span></pre><h2 id="complete_binary_tree.cpp">complete_binary_tree.cpp — 99.30%</h2><pre><span class="neutral">   1        - | #include &quot;complete_binary_tree.h&quot;</span>
+<span class="neutral">   2        - | #include &lt;queue&gt;</span>
+<span class="neutral">   3        - | #include &lt;iostream&gt;</span>
+<span class="neutral">   4        - | </span>
+<span class="neutral">   5        - | using std::cout;</span>
+<span class="neutral">   6        - | </span>
+<span class="hit">   7       32 | CompleteBinaryTree::CompleteBinaryTree() : root(nullptr), size(0) {}</span>
+<span class="neutral">   8        - | </span>
+<span class="hit">   9       32 | CompleteBinaryTree::~CompleteBinaryTree() {</span>
+<span class="hit">  10       32 |     clear();</span>
+<span class="hit">  11       32 | }</span>
+<span class="neutral">  12        - | </span>
+<span class="hit">  13       72 | void CompleteBinaryTree::destroy(Node* node) {</span>
+<span class="hit">  14       72 |     if (!node) return;</span>
+<span class="hit">  15       19 |     destroy(node-&gt;left);</span>
+<span class="hit">  16       19 |     destroy(node-&gt;right);</span>
+<span class="hit">  17       19 |     delete node;</span>
+<span class="neutral">  18        - | }</span>
+<span class="neutral">  19        - | </span>
+<span class="hit">  20       34 | void CompleteBinaryTree::clear() {</span>
+<span class="hit">  21       34 |     destroy(root);</span>
+<span class="hit">  22       34 |     root = nullptr;</span>
+<span class="hit">  23       34 |     size = 0;</span>
+<span class="hit">  24       34 | }</span>
+<span class="neutral">  25        - | </span>
+<span class="hit">  26       44 | auto CompleteBinaryTree::insertNode(Node* node, const std::string&amp; value, bool&amp; added) -&gt; Node* {</span>
+<span class="hit">  27       44 |     if (!node) {</span>
+<span class="hit">  28       23 |         added = true;</span>
+<span class="hit">  29      23* |         return new Node(value);</span>
+<span class="neutral">  30        - |     }</span>
+<span class="hit">  31       21 |     if (value &lt; node-&gt;value) {</span>
+<span class="hit">  32       10 |         node-&gt;left = insertNode(node-&gt;left, value, added);</span>
+<span class="hit">  33       11 |     } else if (value &gt; node-&gt;value) {</span>
+<span class="hit">  34       10 |         node-&gt;right = insertNode(node-&gt;right, value, added);</span>
+<span class="neutral">  35        - |     }</span>
+<span class="hit">  36       21 |     return node;</span>
+<span class="neutral">  37        - | }</span>
+<span class="neutral">  38        - | </span>
+<span class="hit">  39       24 | bool CompleteBinaryTree::insert(const std::string&amp; value) {</span>
+<span class="hit">  40       24 |     bool added = false;</span>
+<span class="hit">  41       24 |     root = insertNode(root, value, added);</span>
+<span class="hit">  42       24 |     if (added) ++size;</span>
+<span class="hit">  43       24 |     return added;</span>
+<span class="neutral">  44        - | }</span>
+<span class="neutral">  45        - | </span>
+<span class="hit">  46        8 | bool CompleteBinaryTree::search(const std::string&amp; value) const {</span>
+<span class="hit">  47        8 |     Node* cur = root;</span>
+<span class="hit">  48       19 |     while (cur) {</span>
+<span class="hit">  49       16 |         if (value == cur-&gt;value) return true;</span>
+<span class="hit">  50       11 |         cur = (value &lt; cur-&gt;value) ? cur-&gt;left : cur-&gt;right;</span>
+<span class="neutral">  51        - |     }</span>
+<span class="hit">  52        3 |     return false;</span>
+<span class="neutral">  53        - | }</span>
+<span class="neutral">  54        - | </span>
+<span class="hit">  55        1 | auto CompleteBinaryTree::findMin(Node* node) -&gt; Node* {</span>
+<span class="hit">  56        2 |     while (node &amp;&amp; node-&gt;left) node = node-&gt;left;</span>
+<span class="hit">  57        1 |     return node;</span>
+<span class="neutral">  58        - | }</span>
+<span class="neutral">  59        - | </span>
+<span class="hit">  60       14 | auto CompleteBinaryTree::removeNode(Node* node, const std::string&amp; value, bool&amp; removed) -&gt; Node* {</span>
+<span class="hit">  61       14 |     if (!node) return nullptr;</span>
+<span class="neutral">  62        - | </span>
+<span class="hit">  63       12 |     if (value &lt; node-&gt;value) {</span>
+<span class="hit">  64        4 |         node-&gt;left = removeNode(node-&gt;left, value, removed);</span>
+<span class="hit">  65        8 |     } else if (value &gt; node-&gt;value) {</span>
+<span class="hit">  66        3 |         node-&gt;right = removeNode(node-&gt;right, value, removed);</span>
+<span class="neutral">  67        - |     } else {</span>
+<span class="hit">  68        5 |         removed = true;</span>
+<span class="hit">  69        5 |         if (!node-&gt;left) {</span>
+<span class="hit">  70        3 |             Node* right = node-&gt;right;</span>
+<span class="hit">  71        3 |             delete node;</span>
+<span class="hit">  72        4 |             return right;</span>
+<span class="neutral">  73        - |         }</span>
+<span class="hit">  74        2 |         if (!node-&gt;right) {</span>
+<span class="hit">  75        1 |             Node* left = node-&gt;left;</span>
+<span class="hit">  76        1 |             delete node;</span>
+<span class="hit">  77        1 |             return left;</span>
+<span class="neutral">  78        - |         }</span>
+<span class="hit">  79        1 |         Node* minNode = findMin(node-&gt;right);</span>
+<span class="hit">  80        1 |         node-&gt;value = minNode-&gt;value;</span>
+<span class="hit">  81        1 |         bool tmp = false;</span>
+<span class="hit">  82        1 |         node-&gt;right = removeNode(node-&gt;right, minNode-&gt;value, tmp);</span>
+<span class="neutral">  83        - |     }</span>
+<span class="hit">  84        8 |     return node;</span>
+<span class="neutral">  85        - | }</span>
+<span class="neutral">  86        - | </span>
+<span class="hit">  87        6 | bool CompleteBinaryTree::remove(const std::string&amp; value) {</span>
+<span class="hit">  88        6 |     bool removed = false;</span>
+<span class="hit">  89        6 |     root = removeNode(root, value, removed);</span>
+<span class="hit">  90        6 |     if (removed) --size;</span>
+<span class="hit">  91        6 |     return removed;</span>
+<span class="neutral">  92        - | }</span>
+<span class="neutral">  93        - | </span>
+<span class="hit">  94        5 | bool CompleteBinaryTree::isComplete() const {</span>
+<span class="hit">  95        5 |     if (!root) return true;</span>
+<span class="neutral">  96        - | </span>
+<span class="hit">  97        4 |     std::queue&lt;Node*&gt; q;</span>
+<span class="hit">  98        4 |     q.push(root);</span>
+<span class="hit">  99        4 |     bool seenGap = false;</span>
+<span class="neutral"> 100        - | </span>
+<span class="hit"> 101       17 |     while (!q.empty()) {</span>
+<span class="hit"> 102       14 |         Node* n = q.front();</span>
+<span class="hit"> 103       14 |         q.pop();</span>
+<span class="neutral"> 104        - | </span>
+<span class="hit"> 105       14 |         if (n-&gt;left) {</span>
+<span class="hit"> 106       5* |             if (seenGap) return false;</span>
+<span class="hit"> 107        5 |             q.push(n-&gt;left);</span>
+<span class="neutral"> 108        - |         } else {</span>
+<span class="hit"> 109        9 |             seenGap = true;</span>
+<span class="neutral"> 110        - |         }</span>
+<span class="neutral"> 111        - | </span>
+<span class="hit"> 112       14 |         if (n-&gt;right) {</span>
+<span class="hit"> 113        6 |             if (seenGap) return false;</span>
+<span class="hit"> 114        5 |             q.push(n-&gt;right);</span>
+<span class="neutral"> 115        - |         } else {</span>
+<span class="hit"> 116        8 |             seenGap = true;</span>
+<span class="neutral"> 117        - |         }</span>
+<span class="neutral"> 118        - |     }</span>
+<span class="hit"> 119        3 |     return true;</span>
+<span class="hit"> 120        4 | }</span>
+<span class="neutral"> 121        - | </span>
+<span class="hit"> 122        3 | void CompleteBinaryTree::print() const {</span>
+<span class="hit"> 123        3 |     cout &lt;&lt; &quot;Дерево(по уровням): [&quot;;</span>
+<span class="hit"> 124        3 |     if (root) {</span>
+<span class="hit"> 125        3 |         std::queue&lt;Node*&gt; q;</span>
+<span class="hit"> 126        3 |         q.push(root);</span>
+<span class="hit"> 127        3 |         bool first = true;</span>
+<span class="hit"> 128       16 |         while (!q.empty()) {</span>
+<span class="hit"> 129       13 |             Node* n = q.front();</span>
+<span class="hit"> 130       13 |             q.pop();</span>
+<span class="hit"> 131       13 |             if (!first) cout &lt;&lt; &quot;, &quot;;</span>
+<span class="hit"> 132       13 |             cout &lt;&lt; n-&gt;value;</span>
+<span class="hit"> 133       13 |             first = false;</span>
+<span class="hit"> 134       13 |             if (n-&gt;left) q.push(n-&gt;left);</span>
+<span class="hit"> 135       13 |             if (n-&gt;right) q.push(n-&gt;right);</span>
+<span class="neutral"> 136        - |         }</span>
+<span class="hit"> 137        3 |     }</span>
+<span class="hit"> 138        3 |     cout &lt;&lt; &quot;]\n&quot;;</span>
+<span class="hit"> 139        3 | }</span>
+<span class="neutral"> 140        - | </span>
+<span class="hit"> 141       22 | void CompleteBinaryTree::printPreOrder(Node* node) {</span>
+<span class="hit"> 142       22 |     if (!node) return;</span>
+<span class="hit"> 143       10 |     cout &lt;&lt; node-&gt;value &lt;&lt; &quot; &quot;;</span>
+<span class="hit"> 144       10 |     printPreOrder(node-&gt;left);</span>
+<span class="hit"> 145       10 |     printPreOrder(node-&gt;right);</span>
+<span class="neutral"> 146        - | }</span>
+<span class="neutral"> 147        - | </span>
+<span class="hit"> 148       22 | void CompleteBinaryTree::printInOrder(Node* node) {</span>
+<span class="hit"> 149       22 |     if (!node) return;</span>
+<span class="hit"> 150       10 |     printInOrder(node-&gt;left);</span>
+<span class="hit"> 151       10 |     cout &lt;&lt; node-&gt;value &lt;&lt; &quot; &quot;;</span>
+<span class="hit"> 152       10 |     printInOrder(node-&gt;right);</span>
+<span class="neutral"> 153        - | }</span>
+<span class="neutral"> 154        - | </span>
+<span class="hit"> 155       22 | void CompleteBinaryTree::printPostOrder(Node* node) {</span>
+<span class="hit"> 156       22 |     if (!node) return;</span>
+<span class="hit"> 157       10 |     printPostOrder(node-&gt;left);</span>
+<span class="hit"> 158       10 |     printPostOrder(node-&gt;right);</span>
+<span class="hit"> 159       10 |     cout &lt;&lt; node-&gt;value &lt;&lt; &quot; &quot;;</span>
+<span class="neutral"> 160        - | }</span>
+<span class="neutral"> 161        - | </span>
+<span class="hit"> 162        2 | void CompleteBinaryTree::printPre() const {</span>
+<span class="hit"> 163        2 |     cout &lt;&lt; &quot;Pre-order: [ &quot;;</span>
+<span class="hit"> 164        2 |     printPreOrder(root);</span>
+<span class="hit"> 165        2 |     cout &lt;&lt; &quot;]\n&quot;;</span>
+<span class="hit"> 166        2 | }</span>
+<span class="neutral"> 167        - | </span>
+<span class="hit"> 168        2 | void CompleteBinaryTree::printIn() const {</span>
+<span class="hit"> 169        2 |     cout &lt;&lt; &quot;In-order: [ &quot;;</span>
+<span class="hit"> 170        2 |     printInOrder(root);</span>
+<span class="hit"> 171        2 |     cout &lt;&lt; &quot;]\n&quot;;</span>
+<span class="hit"> 172        2 | }</span>
+<span class="neutral"> 173        - | </span>
+<span class="hit"> 174        2 | void CompleteBinaryTree::printPost() const {</span>
+<span class="hit"> 175        2 |     cout &lt;&lt; &quot;Post-order: [ &quot;;</span>
+<span class="hit"> 176        2 |     printPostOrder(root);</span>
+<span class="hit"> 177        2 |     cout &lt;&lt; &quot;]\n&quot;;</span>
+<span class="hit"> 178        2 | }</span>
+<span class="neutral"> 179        - | </span>
+<span class="hit"> 180       59 | void CompleteBinaryTree::collectPreOrder(Node* node, std::vector&lt;std::string&gt;&amp; out) {</span>
+<span class="hit"> 181       59 |     if (!node) return;</span>
+<span class="hit"> 182       27 |     out.push_back(node-&gt;value);</span>
+<span class="hit"> 183       27 |     collectPreOrder(node-&gt;left, out);</span>
+<span class="hit"> 184       27 |     collectPreOrder(node-&gt;right, out);</span>
+<span class="neutral"> 185        - | }</span>
+<span class="neutral"> 186        - | </span>
+<span class="hit"> 187        5 | std::vector&lt;std::string&gt; CompleteBinaryTree::getElements() const {</span>
+<span class="hit"> 188        5 |     std::vector&lt;std::string&gt; out;</span>
+<span class="hit"> 189        5 |     collectPreOrder(root, out);</span>
+<span class="hit"> 190        5 |     return out;</span>
+<span class="miss"> 191    ===== | }</span>
+<span class="neutral"> 192        - | </span>
+<span class="hit"> 193        2 | std::string CompleteBinaryTree::getElement(int index) const {</span>
+<span class="hit"> 194        2 |     auto elements = getElements();</span>
+<span class="hit"> 195        2 |     if (index &gt;= 0 &amp;&amp; index &lt; static_cast&lt;int&gt;(elements.size())) {</span>
+<span class="hit"> 196        1 |         return elements[index];</span>
+<span class="neutral"> 197        - |     }</span>
+<span class="hit"> 198        2 |     return &quot;&quot;;</span>
+<span class="hit"> 199        2 | }</span></pre><h2 id="complete_binary_tree.h">complete_binary_tree.h — 100.00%</h2><pre><span class="neutral">   1        - | #ifndef COMPLETE_BINARY_TREE_H</span>
+<span class="neutral">   2        - | #define COMPLETE_BINARY_TREE_H</span>
+<span class="neutral">   3        - | </span>
+<span class="neutral">   4        - | #include &lt;string&gt;</span>
+<span class="neutral">   5        - | #include &lt;vector&gt;</span>
+<span class="neutral">   6        - | #include &lt;iostream&gt;</span>
+<span class="neutral">   7        - | </span>
+<span class="neutral">   8        - | class CompleteBinaryTree {</span>
+<span class="neutral">   9        - | private:</span>
+<span class="neutral">  10        - |     struct Node {</span>
+<span class="neutral">  11        - |         std::string value;</span>
+<span class="neutral">  12        - |         Node* left;</span>
+<span class="neutral">  13        - |         Node* right;</span>
+<span class="hit">  14       23 |         explicit Node(const std::string&amp; v)</span>
+<span class="hit">  15       23 |             : value(v), left(nullptr), right(nullptr) {}</span>
+<span class="neutral">  16        - |     };</span>
+<span class="neutral">  17        - | </span>
+<span class="neutral">  18        - |     Node* root;</span>
+<span class="neutral">  19        - |     int size;</span>
+<span class="neutral">  20        - | </span>
+<span class="neutral">  21        - |     static void destroy(Node* node);</span>
+<span class="neutral">  22        - |     static Node* insertNode(Node* node, const std::string&amp; value, bool&amp; added);</span>
+<span class="neutral">  23        - |     static Node* findMin(Node* node);</span>
+<span class="neutral">  24        - |     static Node* removeNode(Node* node, const std::string&amp; value, bool&amp; removed);</span>
+<span class="neutral">  25        - |     static void collectPreOrder(Node* node, std::vector&lt;std::string&gt;&amp; out);</span>
+<span class="neutral">  26        - |     static void printPreOrder(Node* node);</span>
+<span class="neutral">  27        - |     static void printInOrder(Node* node);</span>
+<span class="neutral">  28        - |     static void printPostOrder(Node* node);</span>
+<span class="neutral">  29        - | </span>
+<span class="neutral">  30        - | public:</span>
+<span class="neutral">  31        - |     CompleteBinaryTree();</span>
+<span class="neutral">  32        - |     ~CompleteBinaryTree();</span>
+<span class="neutral">  33        - | </span>
+<span class="neutral">  34        - |     CompleteBinaryTree(const CompleteBinaryTree&amp;) = delete;</span>
+<span class="neutral">  35        - |     CompleteBinaryTree&amp; operator=(const CompleteBinaryTree&amp;) = delete;</span>
+<span class="neutral">  36        - | </span>
+<span class="neutral">  37        - |     bool insert(const std::string&amp; value);</span>
+<span class="neutral">  38        - |     bool search(const std::string&amp; value) const;</span>
+<span class="neutral">  39        - |     bool remove(const std::string&amp; value);</span>
+<span class="neutral">  40        - |     bool isComplete() const;</span>
+<span class="neutral">  41        - |     void clear();</span>
+<span class="neutral">  42        - | </span>
+<span class="hit">  43        2 |     int getSize() const { return size; }</span>
+<span class="neutral">  44        - |     std::vector&lt;std::string&gt; getElements() const;</span>
+<span class="neutral">  45        - |     std::string getElement(int index) const;</span>
+<span class="neutral">  46        - | </span>
+<span class="neutral">  47        - |     void print() const;</span>
+<span class="neutral">  48        - |     void printPre() const;</span>
+<span class="neutral">  49        - |     void printIn() const;</span>
+<span class="neutral">  50        - |     void printPost() const;</span>
+<span class="neutral">  51        - | };</span>
+<span class="neutral">  52        - | </span>
+<span class="neutral">  53        - | #endif</span></pre><h2 id="dlist.cpp">dlist.cpp — 98.35%</h2><pre><span class="neutral">   1        - | #include &quot;dlist.h&quot;</span>
+<span class="neutral">   2        - | </span>
+<span class="hit">   3       33 | DList::DList() : head(nullptr), tail(nullptr), size(0) {}</span>
+<span class="neutral">   4        - | </span>
+<span class="hit">   5       33 | DList::~DList() {</span>
+<span class="hit">   6       70 |     while (head) {</span>
+<span class="hit">   7        4 |         Node* tmp = head;</span>
+<span class="hit">   8        4 |         head = head-&gt;next;</span>
+<span class="hit">   9        4 |         delete tmp;</span>
+<span class="neutral">  10        - |     }</span>
+<span class="hit">  11       33 | }</span>
+<span class="neutral">  12        - | </span>
+<span class="hit">  13        4 | void DList::addHead(const std::string&amp; val) {</span>
+<span class="hit">  14       4* |     Node* n = new Node{val, nullptr, head};</span>
+<span class="hit">  15        4 |     if (head) head-&gt;prev = n;</span>
+<span class="hit">  16        1 |     else tail = n;</span>
+<span class="hit">  17        4 |     head = n;</span>
+<span class="hit">  18        4 |     ++size;</span>
+<span class="hit">  19        4 | }</span>
+<span class="neutral">  20        - | </span>
+<span class="hit">  21       11 | void DList::addTail(const std::string&amp; val) {</span>
+<span class="hit">  22      11* |     Node* n = new Node{val, tail, nullptr};</span>
+<span class="hit">  23       11 |     if (tail) tail-&gt;next = n;</span>
+<span class="hit">  24        6 |     else head = n;</span>
+<span class="hit">  25       11 |     tail = n;</span>
+<span class="hit">  26       11 |     ++size;</span>
+<span class="hit">  27       11 | }</span>
+<span class="neutral">  28        - | </span>
+<span class="hit">  29        3 | void DList::addAfterHead(const std::string&amp; val) {</span>
+<span class="hit">  30        3 |     if (!head || !head-&gt;next) { addTail(val); return; }</span>
+<span class="hit">  31       2* |     Node* n = new Node{val, head, head-&gt;next};</span>
+<span class="hit">  32        2 |     head-&gt;next-&gt;prev = n;</span>
+<span class="hit">  33        2 |     head-&gt;next = n;</span>
+<span class="hit">  34        2 |     ++size;</span>
+<span class="neutral">  35        - | }</span>
+<span class="neutral">  36        - | </span>
+<span class="hit">  37        3 | void DList::addBeforeTail(const std::string&amp; val) {</span>
+<span class="hit">  38        3 |     if (!head || head == tail) { addHead(val); return; }</span>
+<span class="hit">  39       2* |     Node* n = new Node{val, tail-&gt;prev, tail};</span>
+<span class="hit">  40        2 |     tail-&gt;prev-&gt;next = n;</span>
+<span class="hit">  41        2 |     tail-&gt;prev = n;</span>
+<span class="hit">  42        2 |     ++size;</span>
+<span class="neutral">  43        - | }</span>
+<span class="neutral">  44        - | </span>
+<span class="hit">  45        4 | void DList::removeHead() {</span>
+<span class="hit">  46        4 |     if (!head) return;</span>
+<span class="hit">  47        2 |     Node* tmp = head;</span>
+<span class="hit">  48        2 |     head = head-&gt;next;</span>
+<span class="hit">  49       2* |     if (head) head-&gt;prev = nullptr;</span>
+<span class="hit">  50        2 |     else tail = nullptr;</span>
+<span class="hit">  51        2 |     delete tmp;</span>
+<span class="hit">  52        2 |     --size;</span>
+<span class="neutral">  53        - | }</span>
+<span class="neutral">  54        - | </span>
+<span class="hit">  55        3 | void DList::removeTail() {</span>
+<span class="hit">  56        3 |     if (!tail) return;</span>
+<span class="hit">  57        1 |     Node* tmp = tail;</span>
+<span class="hit">  58        1 |     tail = tail-&gt;prev;</span>
+<span class="hit">  59       1* |     if (tail) tail-&gt;next = nullptr;</span>
+<span class="hit">  60        1 |     else head = nullptr;</span>
+<span class="hit">  61        1 |     delete tmp;</span>
+<span class="hit">  62        1 |     --size;</span>
+<span class="neutral">  63        - | }</span>
+<span class="neutral">  64        - | </span>
+<span class="hit">  65        3 | void DList::removeAfterHead() {</span>
+<span class="hit">  66        3 |     if (!head || !head-&gt;next) return;</span>
+<span class="hit">  67        2 |     Node* tmp = head-&gt;next;</span>
+<span class="hit">  68        2 |     head-&gt;next = tmp-&gt;next;</span>
+<span class="hit">  69        2 |     if (tmp-&gt;next) tmp-&gt;next-&gt;prev = head;</span>
+<span class="hit">  70        1 |     else tail = head;</span>
+<span class="hit">  71        2 |     delete tmp;</span>
+<span class="hit">  72        2 |     --size;</span>
+<span class="neutral">  73        - | }</span>
+<span class="neutral">  74        - | </span>
+<span class="hit">  75        3 | void DList::removeBeforeTail() {</span>
+<span class="hit">  76        3 |     if (!tail || !tail-&gt;prev) { removeHead(); return; }</span>
+<span class="hit">  77        1 |     Node* tmp = tail-&gt;prev;</span>
+<span class="hit">  78        1 |     tail-&gt;prev = tmp-&gt;prev;</span>
+<span class="hit">  79        1 |     if (tmp-&gt;prev) tmp-&gt;prev-&gt;next = tail;</span>
+<span class="miss">  80    ##### |     else head = tail;</span>
+<span class="hit">  81        1 |     delete tmp;</span>
+<span class="hit">  82        1 |     --size;</span>
+<span class="neutral">  83        - | }</span>
+<span class="neutral">  84        - | </span>
+<span class="hit">  85        5 | void DList::removeBeforeValue(const std::string&amp; val) {</span>
+<span class="hit">  86        5 |     Node* cur = head;</span>
+<span class="hit">  87        9 |     while (cur &amp;&amp; cur-&gt;data != val) cur = cur-&gt;next;</span>
+<span class="hit">  88        5 |     if (!cur || !cur-&gt;prev) return;</span>
+<span class="hit">  89        3 |     Node* tmp = cur-&gt;prev;</span>
+<span class="hit">  90        3 |     if (tmp-&gt;prev) {</span>
+<span class="hit">  91        1 |         tmp-&gt;prev-&gt;next = cur;</span>
+<span class="hit">  92        1 |         cur-&gt;prev = tmp-&gt;prev;</span>
+<span class="neutral">  93        - |     } else {</span>
+<span class="hit">  94        2 |         head = cur;</span>
+<span class="hit">  95        2 |         cur-&gt;prev = nullptr;</span>
+<span class="neutral">  96        - |     }</span>
+<span class="hit">  97        3 |     delete tmp;</span>
+<span class="hit">  98        3 |     --size;</span>
+<span class="neutral">  99        - | }</span>
+<span class="neutral"> 100        - | </span>
+<span class="hit"> 101        4 | void DList::removeAfterValue(const std::string&amp; val) {</span>
+<span class="hit"> 102        4 |     Node* cur = head;</span>
+<span class="hit"> 103       4* |     while (cur &amp;&amp; cur-&gt;data != val) cur = cur-&gt;next;</span>
+<span class="hit"> 104        4 |     if (!cur || !cur-&gt;next) return;</span>
+<span class="hit"> 105        2 |     Node* tmp = cur-&gt;next;</span>
+<span class="hit"> 106        2 |     if (tmp-&gt;next) {</span>
+<span class="hit"> 107        1 |         tmp-&gt;next-&gt;prev = cur;</span>
+<span class="hit"> 108        1 |         cur-&gt;next = tmp-&gt;next;</span>
+<span class="neutral"> 109        - |     } else {</span>
+<span class="hit"> 110        1 |         tail = cur;</span>
+<span class="hit"> 111        1 |         cur-&gt;next = nullptr;</span>
+<span class="neutral"> 112        - |     }</span>
+<span class="hit"> 113        2 |     delete tmp;</span>
+<span class="hit"> 114        2 |     --size;</span>
+<span class="neutral"> 115        - | }</span>
+<span class="neutral"> 116        - | </span>
+<span class="hit"> 117        6 | void DList::removeByValue(const std::string&amp; val) {</span>
+<span class="hit"> 118        6 |     Node* cur = head;</span>
+<span class="hit"> 119        9 |     while (cur &amp;&amp; cur-&gt;data != val) cur = cur-&gt;next;</span>
+<span class="hit"> 120        6 |     if (!cur) return;</span>
+<span class="hit"> 121        4 |     if (cur-&gt;prev) cur-&gt;prev-&gt;next = cur-&gt;next;</span>
+<span class="hit"> 122        2 |     else head = cur-&gt;next;</span>
+<span class="hit"> 123        4 |     if (cur-&gt;next) cur-&gt;next-&gt;prev = cur-&gt;prev;</span>
+<span class="hit"> 124        2 |     else tail = cur-&gt;prev;</span>
+<span class="hit"> 125        4 |     delete cur;</span>
+<span class="hit"> 126        4 |     --size;</span>
+<span class="neutral"> 127        - | }</span>
+<span class="neutral"> 128        - | </span>
+<span class="hit"> 129        3 | int DList::searchByValue(const std::string&amp; val) const {</span>
+<span class="hit"> 130        3 |     Node* cur = head;</span>
+<span class="hit"> 131        3 |     int idx = 0;</span>
+<span class="hit"> 132        5 |     while (cur) {</span>
+<span class="hit"> 133        4 |         if (cur-&gt;data == val) return idx;</span>
+<span class="hit"> 134        2 |         cur = cur-&gt;next;</span>
+<span class="hit"> 135        2 |         ++idx;</span>
+<span class="neutral"> 136        - |     }</span>
+<span class="hit"> 137        1 |     return -1;</span>
+<span class="neutral"> 138        - | }</span>
+<span class="neutral"> 139        - | </span>
+<span class="hit"> 140        4 | int DList::getSize() const { return size; }</span>
+<span class="neutral"> 141        - | </span>
+<span class="hit"> 142        3 | void DList::printForward(std::ostream&amp; os) const {</span>
+<span class="hit"> 143        9 |     for (Node* cur = head; cur; cur = cur-&gt;next) os &lt;&lt; cur-&gt;data &lt;&lt; &quot; &quot;;</span>
+<span class="hit"> 144        3 |     os &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit"> 145        3 | }</span>
+<span class="neutral"> 146        - | </span>
+<span class="hit"> 147        2 | void DList::printBackward(std::ostream&amp; os) const {</span>
+<span class="hit"> 148        8 |     for (Node* cur = tail; cur; cur = cur-&gt;prev) os &lt;&lt; cur-&gt;data &lt;&lt; &quot; &quot;;</span>
+<span class="hit"> 149        2 |     os &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit"> 150        2 | }</span>
+<span class="neutral"> 151        - | </span>
+<span class="hit"> 152        7 | std::vector&lt;std::string&gt; DList::values() const {</span>
+<span class="hit"> 153        7 |     std::vector&lt;std::string&gt; out;</span>
+<span class="hit"> 154       18 |     for (Node* cur = head; cur; cur = cur-&gt;next) out.push_back(cur-&gt;data);</span>
+<span class="hit"> 155        7 |     return out;</span>
+<span class="miss"> 156    ===== | }</span></pre><h2 id="hash_table.cpp">hash_table.cpp — 96.00%</h2><pre><span class="neutral">   1        - | #include &quot;hash_table.h&quot;</span>
+<span class="neutral">   2        - | #include &lt;iostream&gt;</span>
+<span class="neutral">   3        - | </span>
+<span class="hit">   4      420 | size_t HashTable::hash1(const std::string&amp; key, size_t mod) {</span>
+<span class="hit">   5      420 |     size_t h = 5381;</span>
+<span class="hit">   6     1172 |     for (char c : key) h = ((h &lt;&lt; 5) + h) + c;</span>
+<span class="hit">   7      420 |     return h % mod;</span>
+<span class="neutral">   8        - | }</span>
+<span class="neutral">   9        - | </span>
+<span class="hit">  10      420 | size_t HashTable::hash2(const std::string&amp; key, size_t mod) {</span>
+<span class="hit">  11      420 |     size_t h = 0;</span>
+<span class="hit">  12     1172 |     for (char c : key) h = c + (h &lt;&lt; 6) + (h &lt;&lt; 16) - h;</span>
+<span class="hit">  13      420 |     size_t step = h % mod;</span>
+<span class="hit">  14      420 |     if (step == 0) step = 1;</span>
+<span class="hit">  15      420 |     return step;</span>
+<span class="neutral">  16        - | }</span>
+<span class="neutral">  17        - | </span>
+<span class="hit">  18       44 | size_t HashTable::nextPrime(size_t n) {</span>
+<span class="neutral">  19        - |     while (true) {</span>
+<span class="hit">  20     151* |         if (n &lt;= 1) { n++; continue; }</span>
+<span class="hit">  21      151 |         if (n == 2) return n;</span>
+<span class="hit">  22      149 |         if (n % 2 == 0) { n++; continue; }</span>
+<span class="hit">  23       75 |         bool prime = true;</span>
+<span class="hit">  24      125 |         for (size_t i = 3; i * i &lt;= n; i += 2)</span>
+<span class="hit">  25       83 |             if (n % i == 0) { prime = false; break; }</span>
+<span class="hit">  26       75 |         if (prime) return n;</span>
+<span class="hit">  27       33 |         n++;</span>
+<span class="hit">  28      107 |     }</span>
+<span class="neutral">  29        - | }</span>
+<span class="neutral">  30        - | </span>
+<span class="hit">  31       34 | HashTable::HashTable(size_t cap, int method)</span>
+<span class="hit">  32       34 |     : capacity(nextPrime(cap)), size(0), method(method), collisions(0) {</span>
+<span class="hit">  33     390* |     table = new Slot[capacity];</span>
+<span class="hit">  34      390 |     for (size_t i = 0; i &lt; capacity; ++i) table[i].state = EMPTY;</span>
+<span class="hit">  35       34 | }</span>
+<span class="neutral">  36        - | </span>
+<span class="hit">  37      580 | HashTable::~HashTable() { delete[] table; }</span>
+<span class="neutral">  38        - | </span>
+<span class="hit">  39       10 | void HashTable::rehash() {</span>
+<span class="hit">  40       10 |     size_t oldCap = capacity;</span>
+<span class="hit">  41       10 |     Slot* oldTable = table;</span>
+<span class="hit">  42       10 |     size_t oldCollisions = collisions;</span>
+<span class="neutral">  43        - | </span>
+<span class="hit">  44       10 |     capacity = nextPrime(capacity * 2);</span>
+<span class="hit">  45     376* |     table = new Slot[capacity];</span>
+<span class="hit">  46      376 |     for (size_t i = 0; i &lt; capacity; ++i) table[i].state = EMPTY;</span>
+<span class="hit">  47       10 |     size = 0;</span>
+<span class="hit">  48       10 |     collisions = 0;</span>
+<span class="neutral">  49        - | </span>
+<span class="hit">  50      186 |     for (size_t i = 0; i &lt; oldCap; ++i) {</span>
+<span class="hit">  51      176 |         if (oldTable[i].state == OCCUPIED) {</span>
+<span class="hit">  52      152 |             insert(oldTable[i].key, oldTable[i].value);</span>
+<span class="neutral">  53        - |         }</span>
+<span class="neutral">  54        - |     }</span>
+<span class="hit">  55      196 |     delete[] oldTable;</span>
+<span class="hit">  56       10 |     collisions = oldCollisions + collisions;</span>
+<span class="hit">  57       10 | }</span>
+<span class="neutral">  58        - | </span>
+<span class="hit">  59      282 | void HashTable::insert(const std::string&amp; key, const std::string&amp; value) {</span>
+<span class="hit">  60      282 |     if ((size + 1) * 10 &gt;= capacity * 9) rehash();</span>
+<span class="neutral">  61        - | </span>
+<span class="hit">  62      282 |     size_t idx = hash1(key, capacity);</span>
+<span class="hit">  63      282 |     size_t step = hash2(key, capacity);</span>
+<span class="hit">  64      282 |     size_t freePos = capacity;</span>
+<span class="hit">  65      674 |     for (size_t i = 0; i &lt; capacity; ++i) {</span>
+<span class="hit">  66      674 |         size_t pos = (method == 1) ? (idx + i) % capacity : (idx + i * step) % capacity;</span>
+<span class="hit">  67      674 |         if (table[pos].state == OCCUPIED &amp;&amp; table[pos].key == key) {</span>
+<span class="hit">  68        3 |             table[pos].value = value;</span>
+<span class="hit">  69        3 |             return;</span>
+<span class="neutral">  70        - |         }</span>
+<span class="hit">  71      671 |         if (table[pos].state != OCCUPIED &amp;&amp; freePos == capacity) freePos = pos;</span>
+<span class="hit">  72      671 |         if (table[pos].state == EMPTY) break;</span>
+<span class="hit">  73      392 |         if (table[pos].state == OCCUPIED) ++collisions;</span>
+<span class="neutral">  74        - |     }</span>
+<span class="hit">  75      279 |     table[freePos] = Slot{key, value, OCCUPIED};</span>
+<span class="hit">  76      279 |     ++size;</span>
+<span class="neutral">  77        - | }</span>
+<span class="neutral">  78        - | </span>
+<span class="hit">  79      124 | bool HashTable::search(const std::string&amp; key) const {</span>
+<span class="hit">  80      124 |     size_t idx = hash1(key, capacity);</span>
+<span class="hit">  81      124 |     size_t step = hash2(key, capacity);</span>
+<span class="hit">  82      124 |     size_t i = 0;</span>
+<span class="neutral">  83        - | </span>
+<span class="hit">  84      351 |     while (i &lt;= capacity) {</span>
+<span class="hit">  85      351 |         size_t pos = (method == 1) ? (idx + i) % capacity</span>
+<span class="hit">  86      119 |                                    : (idx + i * step) % capacity;</span>
+<span class="hit">  87      351 |         if (table[pos].state == EMPTY) return false;</span>
+<span class="hit">  88      347 |         if (table[pos].state == OCCUPIED &amp;&amp; table[pos].key == key) return true;</span>
+<span class="hit">  89      227 |         ++i;</span>
+<span class="neutral">  90        - |     }</span>
+<span class="miss">  91    ##### |     return false;</span>
+<span class="neutral">  92        - | }</span>
+<span class="neutral">  93        - | </span>
+<span class="hit">  94        8 | std::string HashTable::get(const std::string&amp; key) const {</span>
+<span class="hit">  95        8 |     size_t idx = hash1(key, capacity);</span>
+<span class="hit">  96        8 |     size_t step = hash2(key, capacity);</span>
+<span class="hit">  97        8 |     size_t i = 0;</span>
+<span class="neutral">  98        - | </span>
+<span class="hit">  99        9 |     while (i &lt;= capacity) {</span>
+<span class="hit"> 100        9 |         size_t pos = (method == 1) ? (idx + i) % capacity</span>
+<span class="hit"> 101        2 |                                    : (idx + i * step) % capacity;</span>
+<span class="hit"> 102       13 |         if (table[pos].state == EMPTY) return &quot;&quot;;</span>
+<span class="hit"> 103        7 |         if (table[pos].state == OCCUPIED &amp;&amp; table[pos].key == key)</span>
+<span class="hit"> 104        6 |             return table[pos].value;</span>
+<span class="hit"> 105        1 |         ++i;</span>
+<span class="neutral"> 106        - |     }</span>
+<span class="miss"> 107    ##### |     return &quot;&quot;;</span>
+<span class="neutral"> 108        - | }</span>
+<span class="neutral"> 109        - | </span>
+<span class="hit"> 110        6 | void HashTable::remove(const std::string&amp; key) {</span>
+<span class="hit"> 111        6 |     size_t idx = hash1(key, capacity);</span>
+<span class="hit"> 112        6 |     size_t step = hash2(key, capacity);</span>
+<span class="hit"> 113        6 |     size_t i = 0;</span>
+<span class="neutral"> 114        - | </span>
+<span class="hit"> 115        6 |     while (i &lt;= capacity) {</span>
+<span class="hit"> 116        6 |         size_t pos = (method == 1) ? (idx + i) % capacity</span>
+<span class="hit"> 117        2 |                                    : (idx + i * step) % capacity;</span>
+<span class="hit"> 118        6 |         if (table[pos].state == EMPTY) return;</span>
+<span class="hit"> 119       4* |         if (table[pos].state == OCCUPIED &amp;&amp; table[pos].key == key) {</span>
+<span class="hit"> 120        4 |             table[pos].state = DELETED;</span>
+<span class="hit"> 121        4 |             --size;</span>
+<span class="hit"> 122        4 |             return;</span>
+<span class="neutral"> 123        - |         }</span>
+<span class="miss"> 124    ##### |         ++i;</span>
+<span class="neutral"> 125        - |     }</span>
+<span class="neutral"> 126        - | }</span>
+<span class="neutral"> 127        - | </span>
+<span class="hit"> 128        8 | size_t HashTable::getSize() const { return size; }</span>
+<span class="hit"> 129        4 | size_t HashTable::getCollisions() const { return collisions; }</span>
+<span class="neutral"> 130        - | </span>
+<span class="hit"> 131        4 | std::vector&lt;std::pair&lt;std::string, std::string&gt;&gt; HashTable::items() const {</span>
+<span class="hit"> 132        4 |     std::vector&lt;std::pair&lt;std::string, std::string&gt;&gt; result;</span>
+<span class="hit"> 133      220 |     for (size_t i = 0; i &lt; capacity; ++i)</span>
+<span class="hit"> 134      216 |         if (table[i].state == OCCUPIED) result.emplace_back(table[i].key, table[i].value);</span>
+<span class="hit"> 135        4 |     return result;</span>
+<span class="miss"> 136    ===== | }</span></pre><h2 id="main.cpp">main.cpp — 91.17%</h2><pre><span class="neutral">   1        - | #include &quot;registry.h&quot;</span>
+<span class="neutral">   2        - | #include &quot;storage.h&quot;</span>
+<span class="neutral">   3        - | #include &lt;iostream&gt;</span>
+<span class="neutral">   4        - | #include &lt;cstring&gt;</span>
+<span class="neutral">   5        - | #include &lt;string&gt;</span>
+<span class="neutral">   6        - | using namespace std;</span>
+<span class="neutral">   7        - | </span>
+<span class="neutral">   8        - | // делит строку на слова. Возвращает количество слов.</span>
+<span class="hit">   9       74 | int splitWords(const char* s, char words[][64], int maxWords) {</span>
+<span class="hit">  10       74 |     int count = 0;</span>
+<span class="hit">  11       74 |     int i = 0;</span>
+<span class="hit">  12      258 |     while (s[i] &amp;&amp; count &lt; maxWords) {</span>
+<span class="hit">  13      295 |         while (s[i] == &#x27; &#x27;) i++;</span>
+<span class="hit">  14     184* |         if (!s[i]) break;</span>
+<span class="neutral">  15        - | </span>
+<span class="hit">  16      184 |         int k = 0;</span>
+<span class="hit">  17      713 |         while (s[i] &amp;&amp; s[i] != &#x27; &#x27; &amp;&amp; k &lt; 63) {</span>
+<span class="hit">  18      529 |             words[count][k++] = s[i++];</span>
+<span class="neutral">  19        - |         }</span>
+<span class="hit">  20      184 |         words[count][k] = 0;</span>
+<span class="hit">  21      184 |         count++;</span>
+<span class="neutral">  22        - |     }</span>
+<span class="hit">  23       74 |     return count;</span>
+<span class="neutral">  24        - | }</span>
+<span class="neutral">  25        - | </span>
+<span class="hit">  26        1 | void printHelp() {</span>
+<span class="hit">  27        1 |     cout &lt;&lt; &quot;=== Команды ===\n&quot;;</span>
+<span class="hit">  28        1 |     cout &lt;&lt; &quot;Массив   (M): MPUSH &lt;имя&gt; v | MPUSHAT &lt;имя&gt; i v | MDEL &lt;имя&gt; i | MSET &lt;имя&gt; i v\n&quot;;</span>
+<span class="hit">  29        1 |     cout &lt;&lt; &quot;              MGET &lt;имя&gt; i | MLEN &lt;имя&gt; | MPRINT &lt;имя&gt;\n&quot;;</span>
+<span class="hit">  30        1 |     cout &lt;&lt; &quot;Список   (F): FPUSH &lt;имя&gt; v | FADDH &lt;имя&gt; v | FDEL &lt;имя&gt; v | FDELH &lt;имя&gt; | FDELT &lt;имя&gt;\n&quot;;</span>
+<span class="hit">  31        1 |     cout &lt;&lt; &quot;              FGET &lt;имя&gt; v | FLEN &lt;имя&gt; | FPRINT &lt;имя&gt;\n&quot;;</span>
+<span class="hit">  32        1 |     cout &lt;&lt; &quot;Список   (L): LPUSH &lt;имя&gt; v | LADDH &lt;имя&gt; v | LDEL &lt;имя&gt; v | LDELH &lt;имя&gt; | LDELT &lt;имя&gt;\n&quot;;</span>
+<span class="hit">  33        1 |     cout &lt;&lt; &quot;              LADDAH &lt;имя&gt; v | LADDBF &lt;имя&gt; v | LDELBEFORE &lt;имя&gt; v | LDELAFTER &lt;имя&gt; v\n&quot;;</span>
+<span class="hit">  34        1 |     cout &lt;&lt; &quot;              LGET &lt;имя&gt; v | LLEN &lt;имя&gt; | LPRINT &lt;имя&gt; | LPRINTB &lt;имя&gt;\n&quot;;</span>
+<span class="hit">  35        1 |     cout &lt;&lt; &quot;Стек     (S): SPUSH &lt;имя&gt; v | SPOP &lt;имя&gt; | SPEEK &lt;имя&gt; | SLEN &lt;имя&gt; | SPRINT &lt;имя&gt;\n&quot;;</span>
+<span class="hit">  36        1 |     cout &lt;&lt; &quot;Очередь  (Q): QPUSH &lt;имя&gt; v | QPOP &lt;имя&gt; | QPEEK &lt;имя&gt; | QLEN &lt;имя&gt; | QPRINT &lt;имя&gt;\n&quot;;</span>
+<span class="hit">  37        1 |     cout &lt;&lt; &quot;Хеш-таб  (H): HPUT &lt;имя&gt; k v | HGET &lt;имя&gt; k | HDEL &lt;имя&gt; k | HLEN &lt;имя&gt; | HPRINT &lt;имя&gt;\n&quot;;</span>
+<span class="hit">  38        1 |     cout &lt;&lt; &quot;Дерево   (T): TINSERT &lt;имя&gt; v | TGET &lt;имя&gt; v | TCHECK &lt;имя&gt;\n&quot;;</span>
+<span class="hit">  39        1 |     cout &lt;&lt; &quot;              TPRE &lt;имя&gt; | TIN &lt;имя&gt; | TPOST &lt;имя&gt; | TPRINT &lt;имя&gt;\n&quot;;</span>
+<span class="hit">  40        1 |     cout &lt;&lt; &quot;Общие       : PRINT | SAVE | LOAD | HELP | EXIT\n&quot;;</span>
+<span class="hit">  41        1 | }</span>
+<span class="neutral">  42        - | </span>
+<span class="neutral">  43        - | // обработка одной команды</span>
+<span class="neutral">  44        - | // возвращение true, если данные изменились (нужно сохранить в файл)</span>
+<span class="hit">  45       74 | bool processCommand(const char* line, Registry&amp; reg, const char* filename) {</span>
+<span class="neutral">  46        - |     char w[8][64];</span>
+<span class="hit">  47       74 |     int n = splitWords(line, w, 8);</span>
+<span class="hit">  48       74 |     if (n == 0) return false;</span>
+<span class="neutral">  49        - | </span>
+<span class="hit">  50       73 |     const char* cmd = w[0];</span>
+<span class="hit">  51       73 |     bool changed = false;</span>
+<span class="neutral">  52        - | </span>
+<span class="neutral">  53        - |     // M : массив</span>
+<span class="hit">  54       73 |     if (strcmp(cmd, &quot;MPUSH&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit">  55        4 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;M&#x27;);</span>
+<span class="hit">  56       10 |         if (e) { e-&gt;arr.addAtEnd(std::string(w[2])); changed = true; }</span>
+<span class="hit">  57        4 |     }</span>
+<span class="hit">  58       69 |     else if (strcmp(cmd, &quot;MPUSHAT&quot;) == 0 &amp;&amp; n &gt;= 4) {</span>
+<span class="hit">  59        1 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;M&#x27;);</span>
+<span class="hit">  60        5 |         if (e) { e-&gt;arr.addAtIndex(stoi(w[2]), std::string(w[3])); changed = true; }</span>
+<span class="hit">  61        1 |     }</span>
+<span class="hit">  62       68 |     else if (strcmp(cmd, &quot;MDEL&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit">  63        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit">  64        3 |         if (e &amp;&amp; e-&gt;type == &#x27;M&#x27;) { e-&gt;arr.removeAt(stoi(w[2])); changed = true; }</span>
+<span class="miss">  65    ##### |         else cout &lt;&lt; &quot;ERROR: array &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit">  66        1 |     }</span>
+<span class="hit">  67       67 |     else if (strcmp(cmd, &quot;MSET&quot;) == 0 &amp;&amp; n &gt;= 4) {</span>
+<span class="hit">  68        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit">  69        5 |         if (e &amp;&amp; e-&gt;type == &#x27;M&#x27;) { e-&gt;arr.replace(stoi(w[2]), std::string(w[3])); changed = true; }</span>
+<span class="miss">  70    ##### |         else cout &lt;&lt; &quot;ERROR: array &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit">  71        1 |     }</span>
+<span class="hit">  72       66 |     else if (strcmp(cmd, &quot;MGET&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit">  73        2 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit">  74        2 |         if (e &amp;&amp; e-&gt;type == &#x27;M&#x27;)</span>
+<span class="hit">  75        3 |             cout &lt;&lt; &quot;M[&quot; &lt;&lt; w[2] &lt;&lt; &quot;] = &quot; &lt;&lt; e-&gt;arr.get(stoi(w[2])) &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit">  76        1 |         else cout &lt;&lt; &quot;ERROR: array &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit">  77        2 |     }</span>
+<span class="hit">  78       64 |     else if (strcmp(cmd, &quot;MLEN&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit">  79        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit">  80        1 |         if (e &amp;&amp; e-&gt;type == &#x27;M&#x27;) cout &lt;&lt; &quot;len = &quot; &lt;&lt; e-&gt;arr.getSize() &lt;&lt; &quot;\n&quot;;</span>
+<span class="miss">  81    ##### |         else cout &lt;&lt; &quot;ERROR: array &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit">  82        1 |     }</span>
+<span class="hit">  83       63 |     else if (strcmp(cmd, &quot;MPRINT&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit">  84        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit">  85        1 |         if (e &amp;&amp; e-&gt;type == &#x27;M&#x27;) { cout &lt;&lt; &quot;M_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : &quot;; e-&gt;arr.print(cout); }</span>
+<span class="miss">  86    ##### |         else cout &lt;&lt; &quot;ERROR: array &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit">  87        1 |     }</span>
+<span class="neutral">  88        - | </span>
+<span class="neutral">  89        - |     // F : односвязный</span>
+<span class="hit">  90       62 |     else if (strcmp(cmd, &quot;FPUSH&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit">  91        1 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;F&#x27;);</span>
+<span class="hit">  92        3 |         if (e) { e-&gt;fl.addTail(std::string(w[2])); changed = true; }</span>
+<span class="hit">  93        1 |     }</span>
+<span class="hit">  94       61 |     else if (strcmp(cmd, &quot;FADDH&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit">  95        1 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;F&#x27;);</span>
+<span class="hit">  96        3 |         if (e) { e-&gt;fl.addHead(std::string(w[2])); changed = true; }</span>
+<span class="hit">  97        1 |     }</span>
+<span class="hit">  98       60 |     else if (strcmp(cmd, &quot;FADDAH&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit">  99        1 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;F&#x27;);</span>
+<span class="hit"> 100        3 |         if (e) { e-&gt;fl.addAfterHead(std::string(w[2])); changed = true; }</span>
+<span class="hit"> 101        1 |     }</span>
+<span class="hit"> 102       59 |     else if (strcmp(cmd, &quot;FADDBT&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 103        1 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;F&#x27;);</span>
+<span class="hit"> 104        3 |         if (e) { e-&gt;fl.addBeforeTail(std::string(w[2])); changed = true; }</span>
+<span class="hit"> 105        1 |     }</span>
+<span class="hit"> 106       58 |     else if (strcmp(cmd, &quot;FDEL&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 107        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 108        3 |         if (e &amp;&amp; e-&gt;type == &#x27;F&#x27;) { e-&gt;fl.removeByValue(std::string(w[2])); changed = true; }</span>
+<span class="miss"> 109    ##### |         else cout &lt;&lt; &quot;ERROR: forward list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 110        1 |     }</span>
+<span class="hit"> 111       57 |     else if (strcmp(cmd, &quot;FDELH&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 112        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 113        1 |         if (e &amp;&amp; e-&gt;type == &#x27;F&#x27;) { e-&gt;fl.removeHead(); changed = true; }</span>
+<span class="miss"> 114    ##### |         else cout &lt;&lt; &quot;ERROR: forward list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 115        1 |     }</span>
+<span class="hit"> 116       56 |     else if (strcmp(cmd, &quot;FDELT&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 117        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 118        1 |         if (e &amp;&amp; e-&gt;type == &#x27;F&#x27;) { e-&gt;fl.removeTail(); changed = true; }</span>
+<span class="miss"> 119    ##### |         else cout &lt;&lt; &quot;ERROR: forward list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 120        1 |     }</span>
+<span class="hit"> 121       55 |     else if (strcmp(cmd, &quot;FGET&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 122        2 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 123        2 |         if (e &amp;&amp; e-&gt;type == &#x27;F&#x27;)</span>
+<span class="hit"> 124        3 |             cout &lt;&lt; &quot;index = &quot; &lt;&lt; e-&gt;fl.searchByValue(std::string(w[2])) &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit"> 125        1 |         else cout &lt;&lt; &quot;ERROR: forward list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 126        2 |     }</span>
+<span class="hit"> 127       53 |     else if (strcmp(cmd, &quot;FLEN&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 128        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 129        1 |         if (e &amp;&amp; e-&gt;type == &#x27;F&#x27;) cout &lt;&lt; &quot;len = &quot; &lt;&lt; e-&gt;fl.getSize() &lt;&lt; &quot;\n&quot;;</span>
+<span class="miss"> 130    ##### |         else cout &lt;&lt; &quot;ERROR: forward list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 131        1 |     }</span>
+<span class="hit"> 132       52 |     else if (strcmp(cmd, &quot;FPRINT&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 133        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 134        1 |         if (e &amp;&amp; e-&gt;type == &#x27;F&#x27;) { cout &lt;&lt; &quot;F_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : &quot;; e-&gt;fl.printWithIndices(cout); }</span>
+<span class="miss"> 135    ##### |         else cout &lt;&lt; &quot;ERROR: forward list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 136        1 |     }</span>
+<span class="neutral"> 137        - | </span>
+<span class="neutral"> 138        - |     // L : двусвязный</span>
+<span class="hit"> 139       51 |     else if (strcmp(cmd, &quot;LPUSH&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 140        1 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;L&#x27;);</span>
+<span class="hit"> 141        3 |         if (e) { e-&gt;dl.addTail(std::string(w[2])); changed = true; }</span>
+<span class="hit"> 142        1 |     }</span>
+<span class="hit"> 143       50 |     else if (strcmp(cmd, &quot;LADDH&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 144        1 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;L&#x27;);</span>
+<span class="hit"> 145        3 |         if (e) { e-&gt;dl.addHead(std::string(w[2])); changed = true; }</span>
+<span class="hit"> 146        1 |     }</span>
+<span class="hit"> 147       49 |     else if (strcmp(cmd, &quot;LADDAH&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 148        1 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;L&#x27;);</span>
+<span class="hit"> 149        3 |         if (e) { e-&gt;dl.addAfterHead(std::string(w[2])); changed = true; }</span>
+<span class="hit"> 150        1 |     }</span>
+<span class="hit"> 151       48 |     else if (strcmp(cmd, &quot;LADDBF&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 152        1 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;L&#x27;);</span>
+<span class="hit"> 153        3 |         if (e) { e-&gt;dl.addBeforeTail(std::string(w[2])); changed = true; }</span>
+<span class="hit"> 154        1 |     }</span>
+<span class="hit"> 155       47 |     else if (strcmp(cmd, &quot;LDEL&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 156        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 157        3 |         if (e &amp;&amp; e-&gt;type == &#x27;L&#x27;) { e-&gt;dl.removeByValue(std::string(w[2])); changed = true; }</span>
+<span class="miss"> 158    ##### |         else cout &lt;&lt; &quot;ERROR: doubly list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 159        1 |     }</span>
+<span class="hit"> 160       46 |     else if (strcmp(cmd, &quot;LDELH&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 161        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 162        1 |         if (e &amp;&amp; e-&gt;type == &#x27;L&#x27;) { e-&gt;dl.removeHead(); changed = true; }</span>
+<span class="miss"> 163    ##### |         else cout &lt;&lt; &quot;ERROR: doubly list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 164        1 |     }</span>
+<span class="hit"> 165       45 |     else if (strcmp(cmd, &quot;LDELT&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 166        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 167        1 |         if (e &amp;&amp; e-&gt;type == &#x27;L&#x27;) { e-&gt;dl.removeTail(); changed = true; }</span>
+<span class="miss"> 168    ##### |         else cout &lt;&lt; &quot;ERROR: doubly list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 169        1 |     }</span>
+<span class="hit"> 170       44 |     else if (strcmp(cmd, &quot;LDELBEFORE&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 171        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 172        3 |         if (e &amp;&amp; e-&gt;type == &#x27;L&#x27;) { e-&gt;dl.removeBeforeValue(std::string(w[2])); changed = true; }</span>
+<span class="miss"> 173    ##### |         else cout &lt;&lt; &quot;ERROR: doubly list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 174        1 |     }</span>
+<span class="hit"> 175       43 |     else if (strcmp(cmd, &quot;LDELAFTER&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 176        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 177        3 |         if (e &amp;&amp; e-&gt;type == &#x27;L&#x27;) { e-&gt;dl.removeAfterValue(std::string(w[2])); changed = true; }</span>
+<span class="miss"> 178    ##### |         else cout &lt;&lt; &quot;ERROR: doubly list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 179        1 |     }</span>
+<span class="hit"> 180       42 |     else if (strcmp(cmd, &quot;LGET&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 181        2 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 182        2 |         if (e &amp;&amp; e-&gt;type == &#x27;L&#x27;)</span>
+<span class="hit"> 183        3 |             cout &lt;&lt; &quot;index = &quot; &lt;&lt; e-&gt;dl.searchByValue(std::string(w[2])) &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit"> 184        1 |         else cout &lt;&lt; &quot;ERROR: doubly list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 185        2 |     }</span>
+<span class="hit"> 186       40 |     else if (strcmp(cmd, &quot;LLEN&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 187        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 188        1 |         if (e &amp;&amp; e-&gt;type == &#x27;L&#x27;) cout &lt;&lt; &quot;len = &quot; &lt;&lt; e-&gt;dl.getSize() &lt;&lt; &quot;\n&quot;;</span>
+<span class="miss"> 189    ##### |         else cout &lt;&lt; &quot;ERROR: doubly list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 190        1 |     }</span>
+<span class="hit"> 191       39 |     else if (strcmp(cmd, &quot;LPRINT&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 192        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 193        1 |         if (e &amp;&amp; e-&gt;type == &#x27;L&#x27;) { cout &lt;&lt; &quot;L_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : &quot;; e-&gt;dl.printForward(cout); }</span>
+<span class="miss"> 194    ##### |         else cout &lt;&lt; &quot;ERROR: doubly list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 195        1 |     }</span>
+<span class="hit"> 196       38 |     else if (strcmp(cmd, &quot;LPRINTB&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 197        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 198        1 |         if (e &amp;&amp; e-&gt;type == &#x27;L&#x27;) { cout &lt;&lt; &quot;L_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : &quot;; e-&gt;dl.printBackward(cout); }</span>
+<span class="miss"> 199    ##### |         else cout &lt;&lt; &quot;ERROR: doubly list &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 200        1 |     }</span>
+<span class="neutral"> 201        - | </span>
+<span class="neutral"> 202        - |     // S : стек</span>
+<span class="hit"> 203       37 |     else if (strcmp(cmd, &quot;SPUSH&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 204        2 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;S&#x27;);</span>
+<span class="hit"> 205        6 |         if (e) { e-&gt;st.push(std::string(w[2])); changed = true; }</span>
+<span class="hit"> 206        2 |     }</span>
+<span class="hit"> 207       35 |     else if (strcmp(cmd, &quot;SPOP&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 208        2 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 209        2 |         if (e &amp;&amp; e-&gt;type == &#x27;S&#x27;) { e-&gt;st.pop(); changed = true; }</span>
+<span class="hit"> 210        1 |         else cout &lt;&lt; &quot;ERROR: stack &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 211        2 |     }</span>
+<span class="hit"> 212       33 |     else if (strcmp(cmd, &quot;SPEEK&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 213        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 214        1 |         if (e &amp;&amp; e-&gt;type == &#x27;S&#x27;) cout &lt;&lt; &quot;top = &quot; &lt;&lt; e-&gt;st.peek() &lt;&lt; &quot;\n&quot;;</span>
+<span class="miss"> 215    ##### |         else cout &lt;&lt; &quot;ERROR: stack &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 216        1 |     }</span>
+<span class="hit"> 217       32 |     else if (strcmp(cmd, &quot;SLEN&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 218        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 219        1 |         if (e &amp;&amp; e-&gt;type == &#x27;S&#x27;) cout &lt;&lt; &quot;len = &quot; &lt;&lt; e-&gt;st.getSize() &lt;&lt; &quot;\n&quot;;</span>
+<span class="miss"> 220    ##### |         else cout &lt;&lt; &quot;ERROR: stack &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 221        1 |     }</span>
+<span class="hit"> 222       31 |     else if (strcmp(cmd, &quot;SPRINT&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 223        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 224        1 |         if (e &amp;&amp; e-&gt;type == &#x27;S&#x27;) { cout &lt;&lt; &quot;S_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : &quot;; e-&gt;st.print(cout); }</span>
+<span class="miss"> 225    ##### |         else cout &lt;&lt; &quot;ERROR: stack &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 226        1 |     }</span>
+<span class="neutral"> 227        - | </span>
+<span class="neutral"> 228        - |     // Q : очередь</span>
+<span class="hit"> 229       30 |     else if (strcmp(cmd, &quot;QPUSH&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 230        2 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;Q&#x27;);</span>
+<span class="hit"> 231        6 |         if (e) { e-&gt;q.push(std::string(w[2])); changed = true; }</span>
+<span class="hit"> 232        2 |     }</span>
+<span class="hit"> 233       28 |     else if (strcmp(cmd, &quot;QPOP&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 234        2 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 235        2 |         if (e &amp;&amp; e-&gt;type == &#x27;Q&#x27;) { e-&gt;q.pop(); changed = true; }</span>
+<span class="hit"> 236        1 |         else cout &lt;&lt; &quot;ERROR: queue &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 237        2 |     }</span>
+<span class="hit"> 238       26 |     else if (strcmp(cmd, &quot;QPEEK&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 239        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 240        1 |         if (e &amp;&amp; e-&gt;type == &#x27;Q&#x27;) cout &lt;&lt; &quot;front = &quot; &lt;&lt; e-&gt;q.getFront() &lt;&lt; &quot;\n&quot;;</span>
+<span class="miss"> 241    ##### |         else cout &lt;&lt; &quot;ERROR: queue &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 242        1 |     }</span>
+<span class="hit"> 243       25 |     else if (strcmp(cmd, &quot;QLEN&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 244        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 245        1 |         if (e &amp;&amp; e-&gt;type == &#x27;Q&#x27;) cout &lt;&lt; &quot;len = &quot; &lt;&lt; e-&gt;q.getSize() &lt;&lt; &quot;\n&quot;;</span>
+<span class="miss"> 246    ##### |         else cout &lt;&lt; &quot;ERROR: queue &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 247        1 |     }</span>
+<span class="hit"> 248       24 |     else if (strcmp(cmd, &quot;QPRINT&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 249        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 250        1 |         if (e &amp;&amp; e-&gt;type == &#x27;Q&#x27;) { cout &lt;&lt; &quot;Q_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : &quot;; e-&gt;q.print(cout); }</span>
+<span class="miss"> 251    ##### |         else cout &lt;&lt; &quot;ERROR: queue &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 252        1 |     }</span>
+<span class="neutral"> 253        - | </span>
+<span class="neutral"> 254        - |     // H : хеш-таблица</span>
+<span class="hit"> 255       23 |     else if (strcmp(cmd, &quot;HPUT&quot;) == 0 &amp;&amp; n &gt;= 4) {</span>
+<span class="hit"> 256        2 |         Entry* e = regGetOrCreate(reg, w[1], &#x27;H&#x27;);</span>
+<span class="hit"> 257       10 |         if (e) { e-&gt;ht.insert(std::string(w[2]), std::string(w[3])); changed = true; }</span>
+<span class="hit"> 258        2 |     }</span>
+<span class="hit"> 259       21 |     else if (strcmp(cmd, &quot;HGET&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 260        2 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 261        2 |         if (e &amp;&amp; e-&gt;type == &#x27;H&#x27;)</span>
+<span class="hit"> 262        3 |             cout &lt;&lt; &quot;H[&quot; &lt;&lt; w[2] &lt;&lt; &quot;] = &quot; &lt;&lt; e-&gt;ht.get(std::string(w[2])) &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit"> 263        1 |         else cout &lt;&lt; &quot;ERROR: hash table &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 264        2 |     }</span>
+<span class="hit"> 265       19 |     else if (strcmp(cmd, &quot;HDEL&quot;) == 0 &amp;&amp; n &gt;= 3) {</span>
+<span class="hit"> 266        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 267        3 |         if (e &amp;&amp; e-&gt;type == &#x27;H&#x27;) { e-&gt;ht.remove(std::string(w[2])); changed = true; }</span>
+<span class="miss"> 268    ##### |         else cout &lt;&lt; &quot;ERROR: hash table &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 269        1 |     }</span>
+<span class="hit"> 270       18 |     else if (strcmp(cmd, &quot;HLEN&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 271        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 272        1 |         if (e &amp;&amp; e-&gt;type == &#x27;H&#x27;) cout &lt;&lt; &quot;len = &quot; &lt;&lt; e-&gt;ht.getSize() &lt;&lt; &quot;\n&quot;;</span>
+<span class="miss"> 273    ##### |         else cout &lt;&lt; &quot;ERROR: hash table &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 274        1 |     }</span>
+<span class="hit"> 275       17 |     else if (strcmp(cmd, &quot;HPRINT&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 276        1 |         Entry* e = regFind(reg, w[1]);</span>
+<span class="hit"> 277        1 |         if (e &amp;&amp; e-&gt;type == &#x27;H&#x27;) {</span>
+<span class="hit"> 278        1 |             cout &lt;&lt; &quot;H_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : size=&quot; &lt;&lt; e-&gt;ht.getSize()</span>
+<span class="hit"> 279        1 |                  &lt;&lt; &quot; collisions=&quot; &lt;&lt; e-&gt;ht.getCollisions() &lt;&lt; &quot;\n&quot;;</span>
+<span class="neutral"> 280        - |         }</span>
+<span class="miss"> 281    ##### |         else cout &lt;&lt; &quot;ERROR: hash table &#x27;&quot; &lt;&lt; w[1] &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 282        1 |     }</span>
+<span class="neutral"> 283        - | </span>
+<span class="neutral"> 284        - |     // T : полное бинарное дерево</span>
+<span class="hit"> 285       16 |     else if (strcmp(cmd, &quot;TINSERT&quot;) == 0 &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 286       3* |         const char* name = (n &gt;= 3) ? w[1] : &quot;mytree&quot;;</span>
+<span class="hit"> 287       3* |         const char* val  = (n &gt;= 3) ? w[2] : w[1];</span>
+<span class="hit"> 288        3 |         Entry* e = regGetOrCreate(reg, name, &#x27;T&#x27;);</span>
+<span class="hit"> 289        9 |         if (e) { e-&gt;tr.insert(std::string(val)); changed = true; }</span>
+<span class="hit"> 290        3 |     }</span>
+<span class="hit"> 291       13 |     else if ((strcmp(cmd, &quot;TGET&quot;) == 0 || strcmp(cmd, &quot;ISMEMBER&quot;) == 0) &amp;&amp; n &gt;= 2) {</span>
+<span class="hit"> 292       2* |         const char* name = (n &gt;= 3) ? w[1] : &quot;mytree&quot;;</span>
+<span class="hit"> 293       2* |         const char* val  = (n &gt;= 3) ? w[2] : w[1];</span>
+<span class="hit"> 294        2 |         Entry* e = regFind(reg, name);</span>
+<span class="hit"> 295        2 |         if (e &amp;&amp; e-&gt;type == &#x27;T&#x27;) {</span>
+<span class="hit"> 296        4 |             bool found = e-&gt;tr.search(std::string(val));</span>
+<span class="hit"> 297       2* |             cout &lt;&lt; (found ? &quot;TRUE&quot; : &quot;FALSE&quot;) &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit"> 298        2 |         }</span>
+<span class="miss"> 299    ##### |         else cout &lt;&lt; &quot;ERROR: tree &#x27;&quot; &lt;&lt; name &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 300        2 |     }</span>
+<span class="hit"> 301       11 |     else if (strcmp(cmd, &quot;TCHECK&quot;) == 0 &amp;&amp; n &gt;= 1) {</span>
+<span class="hit"> 302       1* |         const char* name = (n &gt;= 2) ? w[1] : &quot;mytree&quot;;</span>
+<span class="hit"> 303        1 |         Entry* e = regFind(reg, name);</span>
+<span class="hit"> 304        1 |         if (e &amp;&amp; e-&gt;type == &#x27;T&#x27;)</span>
+<span class="hit"> 305       1* |             cout &lt;&lt; (e-&gt;tr.isComplete() ? &quot;TRUE&quot; : &quot;FALSE&quot;) &lt;&lt; &quot;\n&quot;;</span>
+<span class="miss"> 306    ##### |         else cout &lt;&lt; &quot;ERROR: tree &#x27;&quot; &lt;&lt; name &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 307        1 |     }</span>
+<span class="hit"> 308       10 |     else if (strcmp(cmd, &quot;TPRE&quot;) == 0 &amp;&amp; n &gt;= 1) {</span>
+<span class="hit"> 309       1* |         const char* name = (n &gt;= 2) ? w[1] : &quot;mytree&quot;;</span>
+<span class="hit"> 310        1 |         Entry* e = regFind(reg, name);</span>
+<span class="hit"> 311        1 |         if (e &amp;&amp; e-&gt;type == &#x27;T&#x27;) { e-&gt;tr.printPre(); }</span>
+<span class="miss"> 312    ##### |         else cout &lt;&lt; &quot;ERROR: tree &#x27;&quot; &lt;&lt; name &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 313        1 |     }</span>
+<span class="hit"> 314        9 |     else if (strcmp(cmd, &quot;TIN&quot;) == 0 &amp;&amp; n &gt;= 1) {</span>
+<span class="hit"> 315       1* |         const char* name = (n &gt;= 2) ? w[1] : &quot;mytree&quot;;</span>
+<span class="hit"> 316        1 |         Entry* e = regFind(reg, name);</span>
+<span class="hit"> 317        1 |         if (e &amp;&amp; e-&gt;type == &#x27;T&#x27;) { e-&gt;tr.printIn(); }</span>
+<span class="miss"> 318    ##### |         else cout &lt;&lt; &quot;ERROR: tree &#x27;&quot; &lt;&lt; name &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 319        1 |     }</span>
+<span class="hit"> 320        8 |     else if (strcmp(cmd, &quot;TPOST&quot;) == 0 &amp;&amp; n &gt;= 1) {</span>
+<span class="hit"> 321       1* |         const char* name = (n &gt;= 2) ? w[1] : &quot;mytree&quot;;</span>
+<span class="hit"> 322        1 |         Entry* e = regFind(reg, name);</span>
+<span class="hit"> 323        1 |         if (e &amp;&amp; e-&gt;type == &#x27;T&#x27;) { e-&gt;tr.printPost(); }</span>
+<span class="miss"> 324    ##### |         else cout &lt;&lt; &quot;ERROR: tree &#x27;&quot; &lt;&lt; name &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 325        1 |     }</span>
+<span class="hit"> 326        7 |     else if (strcmp(cmd, &quot;TPRINT&quot;) == 0 &amp;&amp; n &gt;= 1) {</span>
+<span class="hit"> 327       2* |         const char* name = (n &gt;= 2) ? w[1] : &quot;mytree&quot;;</span>
+<span class="hit"> 328        2 |         Entry* e = regFind(reg, name);</span>
+<span class="hit"> 329        2 |         if (e &amp;&amp; e-&gt;type == &#x27;T&#x27;) { e-&gt;tr.print(); }</span>
+<span class="hit"> 330        1 |         else cout &lt;&lt; &quot;ERROR: tree &#x27;&quot; &lt;&lt; name &lt;&lt; &quot;&#x27; not found\n&quot;;</span>
+<span class="hit"> 331        2 |     }</span>
+<span class="neutral"> 332        - | </span>
+<span class="neutral"> 333        - |     // Общие</span>
+<span class="hit"> 334        5 |     else if (strcmp(cmd, &quot;PRINT&quot;) == 0) {</span>
+<span class="hit"> 335        1 |         Entry* e = reg.head;</span>
+<span class="hit"> 336        8 |         while (e) {</span>
+<span class="hit"> 337        7 |             if (e-&gt;type == &#x27;M&#x27;) { cout &lt;&lt; &quot;M_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : &quot;; e-&gt;arr.print(cout); }</span>
+<span class="hit"> 338        6 |             else if (e-&gt;type == &#x27;F&#x27;) { cout &lt;&lt; &quot;F_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : &quot;; e-&gt;fl.printWithIndices(cout); }</span>
+<span class="hit"> 339        5 |             else if (e-&gt;type == &#x27;L&#x27;) { cout &lt;&lt; &quot;L_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : &quot;; e-&gt;dl.printForward(cout); }</span>
+<span class="hit"> 340        4 |             else if (e-&gt;type == &#x27;S&#x27;) { cout &lt;&lt; &quot;S_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : &quot;; e-&gt;st.print(cout); }</span>
+<span class="hit"> 341        3 |             else if (e-&gt;type == &#x27;Q&#x27;) { cout &lt;&lt; &quot;Q_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : &quot;; e-&gt;q.print(cout); }</span>
+<span class="hit"> 342        2 |             else if (e-&gt;type == &#x27;H&#x27;) {</span>
+<span class="hit"> 343        1 |                 cout &lt;&lt; &quot;H_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : size=&quot; &lt;&lt; e-&gt;ht.getSize()</span>
+<span class="hit"> 344        1 |                      &lt;&lt; &quot; collisions=&quot; &lt;&lt; e-&gt;ht.getCollisions() &lt;&lt; &quot;\n&quot;;</span>
+<span class="neutral"> 345        - |             }</span>
+<span class="hit"> 346        1 |             else if (e-&gt;type == &#x27;T&#x27;) { cout &lt;&lt; &quot;T_&quot; &lt;&lt; e-&gt;name &lt;&lt; &quot; : &quot;; e-&gt;tr.print(); }</span>
+<span class="hit"> 347        7 |             e = e-&gt;next;</span>
+<span class="neutral"> 348        - |         }</span>
+<span class="neutral"> 349        - |     }</span>
+<span class="hit"> 350        4 |     else if (strcmp(cmd, &quot;SAVE&quot;) == 0) {</span>
+<span class="hit"> 351        1 |         saveRegistry(filename, reg);</span>
+<span class="hit"> 352        1 |         cout &lt;&lt; &quot;saved\n&quot;;</span>
+<span class="neutral"> 353        - |     }</span>
+<span class="hit"> 354        3 |     else if (strcmp(cmd, &quot;LOAD&quot;) == 0) {</span>
+<span class="hit"> 355        1 |         regFree(reg);</span>
+<span class="hit"> 356        1 |         regInit(reg);</span>
+<span class="hit"> 357        1 |         loadRegistry(filename, reg);</span>
+<span class="hit"> 358        1 |         cout &lt;&lt; &quot;loaded\n&quot;;</span>
+<span class="neutral"> 359        - |     }</span>
+<span class="hit"> 360        2 |     else if (strcmp(cmd, &quot;HELP&quot;) == 0) {</span>
+<span class="hit"> 361        1 |         printHelp();</span>
+<span class="neutral"> 362        - |     }</span>
+<span class="neutral"> 363        - |     else {</span>
+<span class="hit"> 364        1 |         cout &lt;&lt; &quot;ERROR: unknown command &#x27;&quot; &lt;&lt; cmd &lt;&lt; &quot;&#x27;\n&quot;;</span>
+<span class="neutral"> 365        - |     }</span>
+<span class="neutral"> 366        - | </span>
+<span class="hit"> 367       73 |     return changed;</span>
+<span class="neutral"> 368        - | }</span>
+<span class="neutral"> 369        - | </span>
+<span class="hit"> 370        2 | int main(int argc, char* argv[]) {</span>
+<span class="hit"> 371        4 |     std::string filename = &quot;data.bin&quot;;</span>
+<span class="hit"> 372        2 |     std::string query = &quot;&quot;;</span>
+<span class="neutral"> 373        - | </span>
+<span class="hit"> 374        5 |     for (int i = 1; i &lt; argc; i++) {</span>
+<span class="hit"> 375        3 |         if (strcmp(argv[i], &quot;--file&quot;) == 0 &amp;&amp; i + 1 &lt; argc) {</span>
+<span class="hit"> 376        2 |             filename = argv[++i];</span>
+<span class="hit"> 377        1 |         } else if (strcmp(argv[i], &quot;--query&quot;) == 0 &amp;&amp; i + 1 &lt; argc) {</span>
+<span class="hit"> 378        1 |             query = argv[++i];</span>
+<span class="neutral"> 379        - |         }</span>
+<span class="neutral"> 380        - |     }</span>
+<span class="neutral"> 381        - | </span>
+<span class="neutral"> 382        - |     Registry reg;</span>
+<span class="hit"> 383        2 |     regInit(reg);</span>
+<span class="hit"> 384        2 |     loadRegistry(filename.c_str(), reg);</span>
+<span class="neutral"> 385        - | </span>
+<span class="hit"> 386        2 |     if (!query.empty()) {</span>
+<span class="hit"> 387        1 |         processCommand(query.c_str(), reg, filename.c_str());</span>
+<span class="hit"> 388        1 |         saveRegistry(filename.c_str(), reg);</span>
+<span class="hit"> 389        1 |         regFree(reg);</span>
+<span class="hit"> 390        1 |         return 0;</span>
+<span class="neutral"> 391        - |     }</span>
+<span class="neutral"> 392        - | </span>
+<span class="hit"> 393        1 |     std::cout &lt;&lt; &quot;Введите HELP для списка команд, EXIT для выхода\n&quot;;</span>
+<span class="neutral"> 394        - |     char line[512];</span>
+<span class="neutral"> 395        - |     while (true) {</span>
+<span class="hit"> 396        3 |         std::cout &lt;&lt; &quot;&gt; &quot;;</span>
+<span class="hit"> 397       3* |         if (!std::cin.getline(line, sizeof(line))) break;</span>
+<span class="hit"> 398        3 |         if (line[0] == 0) continue;</span>
+<span class="neutral"> 399        - | </span>
+<span class="hit"> 400        2 |         if (strcmp(line, &quot;EXIT&quot;) == 0 || strcmp(line, &quot;exit&quot;) == 0) {</span>
+<span class="hit"> 401        1 |             saveRegistry(filename.c_str(), reg);</span>
+<span class="hit"> 402        1 |             break;</span>
+<span class="neutral"> 403        - |         }</span>
+<span class="neutral"> 404        - | </span>
+<span class="hit"> 405        1 |         bool changed = processCommand(line, reg, filename.c_str());</span>
+<span class="hit"> 406        1 |         if (changed) saveRegistry(filename.c_str(), reg);</span>
+<span class="hit"> 407        2 |     }</span>
+<span class="neutral"> 408        - | </span>
+<span class="hit"> 409        1 |     regFree(reg);</span>
+<span class="hit"> 410        1 |     return 0;</span>
+<span class="hit"> 411        2 | }</span></pre><h2 id="queue.cpp">queue.cpp — 97.30%</h2><pre><span class="neutral">   1        - | #include &quot;queue.h&quot;</span>
+<span class="neutral">   2        - | </span>
+<span class="hit">   3       32 | Queue::Queue() : front(nullptr), rear(nullptr), size(0) {}</span>
+<span class="neutral">   4        - | </span>
+<span class="hit">   5       32 | Queue::~Queue() {</span>
+<span class="hit">   6       68 |     while (front) {</span>
+<span class="hit">   7        4 |         Node* tmp = front;</span>
+<span class="hit">   8        4 |         front = front-&gt;next;</span>
+<span class="hit">   9        4 |         delete tmp;</span>
+<span class="neutral">  10        - |     }</span>
+<span class="hit">  11       32 | }</span>
+<span class="neutral">  12        - | </span>
+<span class="hit">  13        8 | void Queue::push(const std::string&amp; val) {</span>
+<span class="hit">  14       8* |     Node* n = new Node{val, nullptr};</span>
+<span class="hit">  15        8 |     if (!rear) {</span>
+<span class="hit">  16        6 |         front = rear = n;</span>
+<span class="neutral">  17        - |     } else {</span>
+<span class="hit">  18        2 |         rear-&gt;next = n;</span>
+<span class="hit">  19        2 |         rear = n;</span>
+<span class="neutral">  20        - |     }</span>
+<span class="hit">  21        8 |     ++size;</span>
+<span class="hit">  22        8 | }</span>
+<span class="neutral">  23        - | </span>
+<span class="hit">  24        5 | std::string Queue::pop() {</span>
+<span class="hit">  25        7 |     if (!front) return &quot;&quot;;</span>
+<span class="hit">  26        4 |     Node* tmp = front;</span>
+<span class="hit">  27        4 |     std::string val = tmp-&gt;data;</span>
+<span class="hit">  28        4 |     front = front-&gt;next;</span>
+<span class="hit">  29        4 |     if (!front) rear = nullptr;</span>
+<span class="hit">  30        4 |     delete tmp;</span>
+<span class="hit">  31        4 |     --size;</span>
+<span class="hit">  32        4 |     return val;</span>
+<span class="hit">  33        4 | }</span>
+<span class="neutral">  34        - | </span>
+<span class="hit">  35        5 | std::string Queue::getFront() const {</span>
+<span class="hit">  36        7 |     return front ? front-&gt;data : &quot;&quot;;</span>
+<span class="neutral">  37        - | }</span>
+<span class="neutral">  38        - | </span>
+<span class="hit">  39        2 | int Queue::getSize() const { return size; }</span>
+<span class="neutral">  40        - | </span>
+<span class="hit">  41        3 | void Queue::print(std::ostream&amp; os) const {</span>
+<span class="hit">  42        8 |     for (Node* cur = front; cur; cur = cur-&gt;next) os &lt;&lt; cur-&gt;data &lt;&lt; &quot; &quot;;</span>
+<span class="hit">  43        3 |     os &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit">  44        3 | }</span>
+<span class="neutral">  45        - | </span>
+<span class="hit">  46        3 | std::vector&lt;std::string&gt; Queue::values() const {</span>
+<span class="hit">  47        3 |     std::vector&lt;std::string&gt; out;</span>
+<span class="hit">  48        7 |     for (Node* cur = front; cur; cur = cur-&gt;next) out.push_back(cur-&gt;data);</span>
+<span class="hit">  49        3 |     return out;</span>
+<span class="miss">  50    ===== | }</span></pre><h2 id="registry.cpp">registry.cpp — 100.00%</h2><pre><span class="neutral">   1        - | #include &quot;registry.h&quot;</span>
+<span class="neutral">   2        - | #include &lt;cstring&gt;</span>
+<span class="neutral">   3        - | #include &lt;iostream&gt;</span>
+<span class="neutral">   4        - | using namespace std;</span>
+<span class="neutral">   5        - | </span>
+<span class="hit">   6        7 | void regInit(Registry&amp; r) {</span>
+<span class="hit">   7        7 |     r.head = nullptr;</span>
+<span class="hit">   8        7 |     r.count = 0;</span>
+<span class="hit">   9        7 | }</span>
+<span class="neutral">  10        - | </span>
+<span class="hit">  11       92 | Entry* regFind(Registry&amp; r, const char* name) {</span>
+<span class="hit">  12       92 |     Entry* cur = r.head;</span>
+<span class="hit">  13      227 |     while (cur) {</span>
+<span class="hit">  14      205 |         if (strcmp(cur-&gt;name, name) == 0) return cur;</span>
+<span class="hit">  15      135 |         cur = cur-&gt;next;</span>
+<span class="neutral">  16        - |     }</span>
+<span class="hit">  17       22 |     return nullptr;</span>
+<span class="neutral">  18        - | }</span>
+<span class="neutral">  19        - | </span>
+<span class="hit">  20       31 | Entry* regCreate(Registry&amp; r, const char* name, char type) {</span>
+<span class="neutral">  21        - |     // Конструкторы Array, SList, DList, Stack, Queue, HashTable,</span>
+<span class="neutral">  22        - |     // CompleteBinaryTree вызываются автоматически как члены Entry.</span>
+<span class="hit">  23      31* |     Entry* e = new Entry;</span>
+<span class="hit">  24       31 |     strncpy(e-&gt;name, name, 63);</span>
+<span class="hit">  25       31 |     e-&gt;name[63] = 0;</span>
+<span class="hit">  26       31 |     e-&gt;type = type;</span>
+<span class="neutral">  27        - | </span>
+<span class="hit">  28       31 |     e-&gt;next = r.head;</span>
+<span class="hit">  29       31 |     r.head = e;</span>
+<span class="hit">  30       31 |     r.count++;</span>
+<span class="hit">  31       31 |     return e;</span>
+<span class="neutral">  32        - | }</span>
+<span class="neutral">  33        - | </span>
+<span class="hit">  34       24 | Entry* regGetOrCreate(Registry&amp; r, const char* name, char type) {</span>
+<span class="hit">  35       24 |     Entry* e = regFind(r, name);</span>
+<span class="hit">  36       24 |     if (e) {</span>
+<span class="hit">  37       17 |         if (e-&gt;type != type) {</span>
+<span class="neutral">  38        - |             cout &lt;&lt; &quot;ERROR: name &#x27;&quot; &lt;&lt; name</span>
+<span class="hit">  39        2 |                  &lt;&lt; &quot;&#x27; already used for another type\n&quot;;</span>
+<span class="hit">  40        2 |             return nullptr;</span>
+<span class="neutral">  41        - |         }</span>
+<span class="hit">  42       15 |         return e;</span>
+<span class="neutral">  43        - |     }</span>
+<span class="hit">  44        7 |     return regCreate(r, name, type);</span>
+<span class="neutral">  45        - | }</span>
+<span class="neutral">  46        - | </span>
+<span class="hit">  47        9 | void regFree(Registry&amp; r) {</span>
+<span class="neutral">  48        - |     // Деструкторы членов Entry (Array, SList, DList, Stack, Queue,</span>
+<span class="neutral">  49        - |     // HashTable, CompleteBinaryTree) освобождают память автоматически.</span>
+<span class="hit">  50        9 |     Entry* cur = r.head;</span>
+<span class="hit">  51       40 |     while (cur) {</span>
+<span class="hit">  52       31 |         Entry* nxt = cur-&gt;next;</span>
+<span class="hit">  53       31 |         delete cur;</span>
+<span class="hit">  54       31 |         cur = nxt;</span>
+<span class="neutral">  55        - |     }</span>
+<span class="hit">  56        9 |     r.head = nullptr;</span>
+<span class="hit">  57        9 |     r.count = 0;</span>
+<span class="hit">  58        9 | }</span></pre><h2 id="registry.h">registry.h — 100.00%</h2><pre><span class="neutral">   1        - | #ifndef REGISTRY_H</span>
+<span class="neutral">   2        - | #define REGISTRY_H</span>
+<span class="neutral">   3        - | </span>
+<span class="neutral">   4        - | #include &quot;array.h&quot;</span>
+<span class="neutral">   5        - | #include &quot;slist.h&quot;</span>
+<span class="neutral">   6        - | #include &quot;dlist.h&quot;</span>
+<span class="neutral">   7        - | #include &quot;stack.h&quot;</span>
+<span class="neutral">   8        - | #include &quot;queue.h&quot;</span>
+<span class="neutral">   9        - | #include &quot;hash_table.h&quot;</span>
+<span class="neutral">  10        - | #include &quot;complete_binary_tree.h&quot;</span>
+<span class="neutral">  11        - | </span>
+<span class="neutral">  12        - | struct Entry {</span>
+<span class="neutral">  13        - |     char name[64];</span>
+<span class="neutral">  14        - |     char type;                  // &#x27;M&#x27;,&#x27;F&#x27;,&#x27;L&#x27;,&#x27;S&#x27;,&#x27;Q&#x27;,&#x27;T&#x27;,&#x27;H&#x27;</span>
+<span class="neutral">  15        - |     Array arr;</span>
+<span class="neutral">  16        - |     SList fl;</span>
+<span class="neutral">  17        - |     DList dl;</span>
+<span class="neutral">  18        - |     Stack st;</span>
+<span class="neutral">  19        - |     Queue q;</span>
+<span class="neutral">  20        - |     HashTable ht;</span>
+<span class="neutral">  21        - |     CompleteBinaryTree tr;</span>
+<span class="neutral">  22        - |     Entry* next;</span>
+<span class="neutral">  23        - | </span>
+<span class="hit">  24       31 |     Entry() : type(0), next(nullptr) {</span>
+<span class="hit">  25       31 |         name[0] = 0;</span>
+<span class="hit">  26       31 |     }</span>
+<span class="neutral">  27        - | };</span>
+<span class="neutral">  28        - | </span>
+<span class="neutral">  29        - | struct Registry {</span>
+<span class="neutral">  30        - |     Entry* head;</span>
+<span class="neutral">  31        - |     int count;</span>
+<span class="neutral">  32        - | };</span>
+<span class="neutral">  33        - | </span>
+<span class="neutral">  34        - | void   regInit(Registry&amp; r);</span>
+<span class="neutral">  35        - | Entry* regFind(Registry&amp; r, const char* name);</span>
+<span class="neutral">  36        - | Entry* regCreate(Registry&amp; r, const char* name, char type);</span>
+<span class="neutral">  37        - | Entry* regGetOrCreate(Registry&amp; r, const char* name, char type);</span>
+<span class="neutral">  38        - | void   regFree(Registry&amp; r);</span>
+<span class="neutral">  39        - | </span>
+<span class="neutral">  40        - | #endif</span></pre><h2 id="slist.cpp">slist.cpp — 99.24%</h2><pre><span class="neutral">   1        - | #include &quot;slist.h&quot;</span>
+<span class="neutral">   2        - | </span>
+<span class="hit">   3       33 | SList::SList() : head(nullptr), tail(nullptr), size(0) {}</span>
+<span class="neutral">   4        - | </span>
+<span class="hit">   5       33 | SList::~SList() {</span>
+<span class="hit">   6       72 |     while (head) {</span>
+<span class="hit">   7        6 |         Node* tmp = head;</span>
+<span class="hit">   8        6 |         head = head-&gt;next;</span>
+<span class="hit">   9        6 |         delete tmp;</span>
+<span class="neutral">  10        - |     }</span>
+<span class="hit">  11       33 | }</span>
+<span class="neutral">  12        - | </span>
+<span class="hit">  13        4 | void SList::addHead(const std::string&amp; val) {</span>
+<span class="hit">  14       4* |     Node* n = new Node{val, head};</span>
+<span class="hit">  15        4 |     if (!head) tail = n;</span>
+<span class="hit">  16        4 |     head = n;</span>
+<span class="hit">  17        4 |     ++size;</span>
+<span class="hit">  18        4 | }</span>
+<span class="neutral">  19        - | </span>
+<span class="hit">  20       12 | void SList::addTail(const std::string&amp; val) {</span>
+<span class="hit">  21      12* |     Node* n = new Node{val, nullptr};</span>
+<span class="hit">  22       12 |     if (!head) {</span>
+<span class="hit">  23        7 |         head = tail = n;</span>
+<span class="neutral">  24        - |     } else {</span>
+<span class="hit">  25        5 |         tail-&gt;next = n;</span>
+<span class="hit">  26        5 |         tail = n;</span>
+<span class="neutral">  27        - |     }</span>
+<span class="hit">  28       12 |     ++size;</span>
+<span class="hit">  29       12 | }</span>
+<span class="neutral">  30        - | </span>
+<span class="hit">  31        3 | void SList::addAfterHead(const std::string&amp; val) {</span>
+<span class="hit">  32        3 |     if (!head || !head-&gt;next) {</span>
+<span class="hit">  33        1 |         addTail(val);</span>
+<span class="hit">  34        1 |         return;</span>
+<span class="neutral">  35        - |     }</span>
+<span class="hit">  36       2* |     Node* n = new Node{val, head-&gt;next};</span>
+<span class="hit">  37        2 |     head-&gt;next = n;</span>
+<span class="hit">  38        2 |     ++size;</span>
+<span class="neutral">  39        - | }</span>
+<span class="neutral">  40        - | </span>
+<span class="hit">  41        3 | void SList::addBeforeTail(const std::string&amp; val) {</span>
+<span class="hit">  42        3 |     if (!head || head == tail) {</span>
+<span class="hit">  43        1 |         addHead(val);</span>
+<span class="hit">  44        1 |         return;</span>
+<span class="neutral">  45        - |     }</span>
+<span class="hit">  46        2 |     Node* cur = head;</span>
+<span class="hit">  47        5 |     while (cur-&gt;next != tail &amp;&amp; cur-&gt;next) cur = cur-&gt;next;</span>
+<span class="hit">  48       2* |     Node* n = new Node{val, tail};</span>
+<span class="hit">  49        2 |     cur-&gt;next = n;</span>
+<span class="hit">  50        2 |     ++size;</span>
+<span class="neutral">  51        - | }</span>
+<span class="neutral">  52        - | </span>
+<span class="hit">  53        5 | void SList::removeHead() {</span>
+<span class="hit">  54        5 |     if (!head) return;</span>
+<span class="hit">  55        3 |     Node* tmp = head;</span>
+<span class="hit">  56        3 |     head = head-&gt;next;</span>
+<span class="hit">  57        3 |     if (!head) tail = nullptr;</span>
+<span class="hit">  58        3 |     delete tmp;</span>
+<span class="hit">  59        3 |     --size;</span>
+<span class="neutral">  60        - | }</span>
+<span class="neutral">  61        - | </span>
+<span class="hit">  62        3 | void SList::removeTail() {</span>
+<span class="hit">  63        3 |     if (!head) return;</span>
+<span class="hit">  64        2 |     if (head == tail) {</span>
+<span class="hit">  65        1 |         delete head;</span>
+<span class="hit">  66        1 |         head = tail = nullptr;</span>
+<span class="hit">  67        1 |         --size;</span>
+<span class="hit">  68        1 |         return;</span>
+<span class="neutral">  69        - |     }</span>
+<span class="hit">  70        1 |     Node* cur = head;</span>
+<span class="hit">  71       1* |     while (cur-&gt;next != tail) cur = cur-&gt;next;</span>
+<span class="hit">  72        1 |     delete tail;</span>
+<span class="hit">  73        1 |     tail = cur;</span>
+<span class="hit">  74        1 |     tail-&gt;next = nullptr;</span>
+<span class="hit">  75        1 |     --size;</span>
+<span class="neutral">  76        - | }</span>
+<span class="neutral">  77        - | </span>
+<span class="hit">  78        3 | void SList::removeAfterHead() {</span>
+<span class="hit">  79        3 |     if (!head || !head-&gt;next) return;</span>
+<span class="hit">  80        2 |     Node* tmp = head-&gt;next;</span>
+<span class="hit">  81        2 |     head-&gt;next = tmp-&gt;next;</span>
+<span class="hit">  82        2 |     if (tmp == tail) tail = head;</span>
+<span class="hit">  83        2 |     delete tmp;</span>
+<span class="hit">  84        2 |     --size;</span>
+<span class="neutral">  85        - | }</span>
+<span class="neutral">  86        - | </span>
+<span class="hit">  87        3 | void SList::removeBeforeTail() {</span>
+<span class="hit">  88        3 |     if (!head || head == tail || head-&gt;next == tail) {</span>
+<span class="hit">  89        2 |         removeHead();</span>
+<span class="hit">  90        2 |         return;</span>
+<span class="neutral">  91        - |     }</span>
+<span class="hit">  92        1 |     Node* cur = head;</span>
+<span class="hit">  93        2 |     while (cur-&gt;next != tail &amp;&amp; cur-&gt;next-&gt;next != tail) cur = cur-&gt;next;</span>
+<span class="hit">  94        1 |     Node* tmp = cur-&gt;next;</span>
+<span class="hit">  95        1 |     cur-&gt;next = tail;</span>
+<span class="hit">  96        1 |     delete tmp;</span>
+<span class="hit">  97        1 |     --size;</span>
+<span class="neutral">  98        - | }</span>
+<span class="neutral">  99        - | </span>
+<span class="hit"> 100        4 | void SList::removeBeforeValue(const std::string&amp; val) {</span>
+<span class="hit"> 101        4 |     if (!head) return;</span>
+<span class="hit"> 102        3 |     Node* cur = head;</span>
+<span class="hit"> 103        3 |     Node* prev = nullptr;</span>
+<span class="hit"> 104        3 |     Node* prevPrev = nullptr;</span>
+<span class="hit"> 105        6 |     while (cur &amp;&amp; cur-&gt;data != val) {</span>
+<span class="hit"> 106        3 |         prevPrev = prev;</span>
+<span class="hit"> 107        3 |         prev = cur;</span>
+<span class="hit"> 108        3 |         cur = cur-&gt;next;</span>
+<span class="neutral"> 109        - |     }</span>
+<span class="hit"> 110        3 |     if (!cur || !prev) return;</span>
+<span class="hit"> 111        2 |     if (prevPrev) prevPrev-&gt;next = cur;</span>
+<span class="hit"> 112        1 |     else head = cur;</span>
+<span class="hit"> 113        2 |     delete prev;</span>
+<span class="hit"> 114        2 |     --size;</span>
+<span class="neutral"> 115        - | }</span>
+<span class="neutral"> 116        - | </span>
+<span class="hit"> 117        3 | void SList::removeAfterValue(const std::string&amp; val) {</span>
+<span class="hit"> 118        3 |     Node* cur = head;</span>
+<span class="hit"> 119       3* |     while (cur &amp;&amp; cur-&gt;data != val) cur = cur-&gt;next;</span>
+<span class="hit"> 120        3 |     if (!cur || !cur-&gt;next) return;</span>
+<span class="hit"> 121        1 |     Node* tmp = cur-&gt;next;</span>
+<span class="hit"> 122        1 |     cur-&gt;next = tmp-&gt;next;</span>
+<span class="hit"> 123        1 |     if (tmp == tail) tail = cur;</span>
+<span class="hit"> 124        1 |     delete tmp;</span>
+<span class="hit"> 125        1 |     --size;</span>
+<span class="neutral"> 126        - | }</span>
+<span class="neutral"> 127        - | </span>
+<span class="hit"> 128        6 | void SList::removeByValue(const std::string&amp; val) {</span>
+<span class="hit"> 129        6 |     if (!head) return;</span>
+<span class="hit"> 130        5 |     if (head-&gt;data == val) { removeHead(); return; }</span>
+<span class="hit"> 131        4 |     Node* cur = head;</span>
+<span class="hit"> 132       4* |     while (cur-&gt;next &amp;&amp; cur-&gt;next-&gt;data != val) cur = cur-&gt;next;</span>
+<span class="hit"> 133        4 |     if (!cur-&gt;next) return;</span>
+<span class="hit"> 134        3 |     Node* tmp = cur-&gt;next;</span>
+<span class="hit"> 135        3 |     cur-&gt;next = tmp-&gt;next;</span>
+<span class="hit"> 136        3 |     if (tmp == tail) tail = cur;</span>
+<span class="hit"> 137        3 |     delete tmp;</span>
+<span class="hit"> 138        3 |     --size;</span>
+<span class="neutral"> 139        - | }</span>
+<span class="neutral"> 140        - | </span>
+<span class="hit"> 141        3 | int SList::searchByValue(const std::string&amp; val) const {</span>
+<span class="hit"> 142        3 |     Node* cur = head;</span>
+<span class="hit"> 143        3 |     int idx = 0;</span>
+<span class="hit"> 144        5 |     while (cur) {</span>
+<span class="hit"> 145        4 |         if (cur-&gt;data == val) return idx;</span>
+<span class="hit"> 146        2 |         cur = cur-&gt;next;</span>
+<span class="hit"> 147        2 |         ++idx;</span>
+<span class="neutral"> 148        - |     }</span>
+<span class="hit"> 149        1 |     return -1;</span>
+<span class="neutral"> 150        - | }</span>
+<span class="neutral"> 151        - | </span>
+<span class="hit"> 152        4 | int SList::getSize() const { return size; }</span>
+<span class="neutral"> 153        - | </span>
+<span class="hit"> 154        1 | void SList::print(std::ostream&amp; os) const {</span>
+<span class="hit"> 155        3 |     for (Node* cur = head; cur; cur = cur-&gt;next) os &lt;&lt; cur-&gt;data &lt;&lt; &quot; &quot;;</span>
+<span class="hit"> 156        1 |     os &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit"> 157        1 | }</span>
+<span class="neutral"> 158        - | </span>
+<span class="hit"> 159        3 | void SList::printWithIndices(std::ostream&amp; os) const {</span>
+<span class="hit"> 160        3 |     int idx = 0;</span>
+<span class="hit"> 161       10 |     for (Node* cur = head; cur; cur = cur-&gt;next, ++idx)</span>
+<span class="hit"> 162        7 |         os &lt;&lt; &quot;[&quot; &lt;&lt; idx &lt;&lt; &quot;]=&quot; &lt;&lt; cur-&gt;data &lt;&lt; &quot; &quot;;</span>
+<span class="hit"> 163        3 |     os &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit"> 164        3 | }</span>
+<span class="neutral"> 165        - | </span>
+<span class="hit"> 166        7 | std::vector&lt;std::string&gt; SList::values() const {</span>
+<span class="hit"> 167        7 |     std::vector&lt;std::string&gt; out;</span>
+<span class="hit"> 168       19 |     for (Node* cur = head; cur; cur = cur-&gt;next) out.push_back(cur-&gt;data);</span>
+<span class="hit"> 169        7 |     return out;</span>
+<span class="miss"> 170    ===== | }</span></pre><h2 id="stack.cpp">stack.cpp — 96.97%</h2><pre><span class="neutral">   1        - | #include &quot;stack.h&quot;</span>
+<span class="neutral">   2        - | </span>
+<span class="hit">   3       32 | Stack::Stack() : top(nullptr), size(0) {}</span>
+<span class="neutral">   4        - | </span>
+<span class="hit">   5       32 | Stack::~Stack() {</span>
+<span class="hit">   6       71 |     while (top) {</span>
+<span class="hit">   7        7 |         Node* tmp = top;</span>
+<span class="hit">   8        7 |         top = top-&gt;next;</span>
+<span class="hit">   9        7 |         delete tmp;</span>
+<span class="neutral">  10        - |     }</span>
+<span class="hit">  11       32 | }</span>
+<span class="neutral">  12        - | </span>
+<span class="hit">  13       10 | void Stack::push(const std::string&amp; val) {</span>
+<span class="hit">  14      10* |     Node* n = new Node{val, top};</span>
+<span class="hit">  15       10 |     top = n;</span>
+<span class="hit">  16       10 |     ++size;</span>
+<span class="hit">  17       10 | }</span>
+<span class="neutral">  18        - | </span>
+<span class="hit">  19        4 | std::string Stack::pop() {</span>
+<span class="hit">  20        6 |     if (!top) return &quot;&quot;;</span>
+<span class="hit">  21        3 |     Node* tmp = top;</span>
+<span class="hit">  22        3 |     std::string val = tmp-&gt;data;</span>
+<span class="hit">  23        3 |     top = top-&gt;next;</span>
+<span class="hit">  24        3 |     delete tmp;</span>
+<span class="hit">  25        3 |     --size;</span>
+<span class="hit">  26        3 |     return val;</span>
+<span class="hit">  27        3 | }</span>
+<span class="neutral">  28        - | </span>
+<span class="hit">  29        4 | std::string Stack::peek() const {</span>
+<span class="hit">  30        6 |     return top ? top-&gt;data : &quot;&quot;;</span>
+<span class="neutral">  31        - | }</span>
+<span class="neutral">  32        - | </span>
+<span class="hit">  33        2 | int Stack::getSize() const { return size; }</span>
+<span class="neutral">  34        - | </span>
+<span class="hit">  35        3 | void Stack::print(std::ostream&amp; os) const {</span>
+<span class="hit">  36        8 |     for (Node* cur = top; cur; cur = cur-&gt;next) os &lt;&lt; cur-&gt;data &lt;&lt; &quot; &quot;;</span>
+<span class="hit">  37        3 |     os &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit">  38        3 | }</span>
+<span class="neutral">  39        - | </span>
+<span class="hit">  40        4 | std::vector&lt;std::string&gt; Stack::values() const {</span>
+<span class="hit">  41        4 |     std::vector&lt;std::string&gt; out;</span>
+<span class="hit">  42       11 |     for (Node* cur = top; cur; cur = cur-&gt;next) out.push_back(cur-&gt;data);</span>
+<span class="hit">  43        4 |     return out;</span>
+<span class="miss">  44    ===== | }</span></pre><h2 id="storage.cpp">storage.cpp — 97.48%</h2><pre><span class="neutral">   1        - | #include &quot;storage.h&quot;</span>
+<span class="neutral">   2        - | #include &quot;binary_storage.h&quot;</span>
+<span class="neutral">   3        - | #include &lt;fstream&gt;</span>
+<span class="neutral">   4        - | #include &lt;cstring&gt;</span>
+<span class="neutral">   5        - | #include &lt;iostream&gt;</span>
+<span class="neutral">   6        - | #include &lt;string&gt;</span>
+<span class="neutral">   7        - | #include &lt;vector&gt;</span>
+<span class="neutral">   8        - | using namespace std;</span>
+<span class="neutral">   9        - | </span>
+<span class="hit">  10       10 | static const char* prefixOf(char t) {</span>
+<span class="hit">  11       10 |     if (t == &#x27;M&#x27;) return &quot;M_&quot;;</span>
+<span class="hit">  12        6 |     if (t == &#x27;F&#x27;) return &quot;F_&quot;;</span>
+<span class="hit">  13        5 |     if (t == &#x27;L&#x27;) return &quot;L_&quot;;</span>
+<span class="hit">  14        4 |     if (t == &#x27;S&#x27;) return &quot;S_&quot;;</span>
+<span class="hit">  15        3 |     if (t == &#x27;Q&#x27;) return &quot;Q_&quot;;</span>
+<span class="hit">  16        2 |     if (t == &#x27;H&#x27;) return &quot;H_&quot;;</span>
+<span class="hit">  17        1 |     return &quot;T_&quot;;</span>
+<span class="neutral">  18        - | }</span>
+<span class="neutral">  19        - | </span>
+<span class="hit">  20       12 | static bool isBinary(const char* filename) {</span>
+<span class="hit">  21       12 |     std::string name(filename);</span>
+<span class="hit">  22       24 |     return name.size() &gt;= 4 &amp;&amp; name.substr(name.size()-4)==&quot;.bin&quot;;</span>
+<span class="hit">  23       12 | }</span>
+<span class="hit">  24        6 | void saveRegistry(const char* filename, Registry&amp; r) {</span>
+<span class="hit">  25        6 |     if (isBinary(filename)) {</span>
+<span class="hit">  26       1* |         if (!saveBinary(filename,r)) cout &lt;&lt; &quot;ERROR: cannot save binary file\n&quot;;</span>
+<span class="hit">  27        2 |         return;</span>
+<span class="neutral">  28        - |     }</span>
+<span class="hit">  29        5 |     ofstream f(filename);</span>
+<span class="hit">  30        5 |     if (!f) { cout &lt;&lt; &quot;ERROR: cannot save\n&quot;; return; }</span>
+<span class="neutral">  31        - | </span>
+<span class="hit">  32        4 |     Entry* cur = r.head;</span>
+<span class="hit">  33       14 |     while (cur) {</span>
+<span class="hit">  34       10 |         f &lt;&lt; prefixOf(cur-&gt;type) &lt;&lt; cur-&gt;name &lt;&lt; &quot; : &quot;;</span>
+<span class="neutral">  35        - | </span>
+<span class="hit">  36       10 |         bool first = true;</span>
+<span class="hit">  37       10 |         if (cur-&gt;type == &#x27;M&#x27;) {</span>
+<span class="hit">  38       16 |             for (const auto&amp; s : cur-&gt;arr.values()) {</span>
+<span class="hit">  39       12 |                 if (!first) f &lt;&lt; &quot;,&quot;;</span>
+<span class="hit">  40       12 |                 f &lt;&lt; s;</span>
+<span class="hit">  41       12 |                 first = false;</span>
+<span class="hit">  42        4 |             }</span>
+<span class="neutral">  43        - |         }</span>
+<span class="hit">  44        6 |         else if (cur-&gt;type == &#x27;F&#x27;) {</span>
+<span class="hit">  45        2 |             for (const auto&amp; s : cur-&gt;fl.values()) {</span>
+<span class="hit">  46       1* |                 if (!first) f &lt;&lt; &quot;,&quot;;</span>
+<span class="hit">  47        1 |                 f &lt;&lt; s;</span>
+<span class="hit">  48        1 |                 first = false;</span>
+<span class="hit">  49        1 |             }</span>
+<span class="neutral">  50        - |         }</span>
+<span class="hit">  51        5 |         else if (cur-&gt;type == &#x27;L&#x27;) {</span>
+<span class="hit">  52       1* |             for (const auto&amp; s : cur-&gt;dl.values()) {</span>
+<span class="miss">  53    ##### |                 if (!first) f &lt;&lt; &quot;,&quot;;</span>
+<span class="miss">  54    ##### |                 f &lt;&lt; s;</span>
+<span class="miss">  55    ##### |                 first = false;</span>
+<span class="hit">  56        1 |             }</span>
+<span class="neutral">  57        - |         }</span>
+<span class="hit">  58        4 |         else if (cur-&gt;type == &#x27;S&#x27;) {</span>
+<span class="neutral">  59        - |             // Stack::values() возвращает сверху вниз.</span>
+<span class="neutral">  60        - |             // Сохраняем снизу вверх, чтобы при push восстановился тот же стек.</span>
+<span class="hit">  61        1 |             auto vals = cur-&gt;st.values();</span>
+<span class="hit">  62        2 |             for (auto it = vals.rbegin(); it != vals.rend(); ++it) {</span>
+<span class="hit">  63       1* |                 if (!first) f &lt;&lt; &quot;,&quot;;</span>
+<span class="hit">  64        1 |                 f &lt;&lt; *it;</span>
+<span class="hit">  65        1 |                 first = false;</span>
+<span class="neutral">  66        - |             }</span>
+<span class="hit">  67        1 |         }</span>
+<span class="hit">  68        3 |         else if (cur-&gt;type == &#x27;Q&#x27;) {</span>
+<span class="hit">  69        2 |             for (const auto&amp; s : cur-&gt;q.values()) {</span>
+<span class="hit">  70       1* |                 if (!first) f &lt;&lt; &quot;,&quot;;</span>
+<span class="hit">  71        1 |                 f &lt;&lt; s;</span>
+<span class="hit">  72        1 |                 first = false;</span>
+<span class="hit">  73        1 |             }</span>
+<span class="neutral">  74        - |         }</span>
+<span class="hit">  75        2 |         else if (cur-&gt;type == &#x27;T&#x27;) {</span>
+<span class="hit">  76        4 |             for (const auto&amp; s : cur-&gt;tr.getElements()) {</span>
+<span class="hit">  77        3 |                 if (!first) f &lt;&lt; &quot;,&quot;;</span>
+<span class="hit">  78        3 |                 f &lt;&lt; s;</span>
+<span class="hit">  79        3 |                 first = false;</span>
+<span class="hit">  80        1 |             }</span>
+<span class="neutral">  81        - |         }</span>
+<span class="hit">  82        1 |         else if (cur-&gt;type == &#x27;H&#x27;) {</span>
+<span class="hit">  83        2 |             for (const auto&amp; item : cur-&gt;ht.items()) {</span>
+<span class="hit">  84       1* |                 if (!first) f &lt;&lt; &quot;,&quot;;</span>
+<span class="hit">  85        1 |                 f &lt;&lt; item.first &lt;&lt; &quot;=&quot; &lt;&lt; item.second;</span>
+<span class="hit">  86        1 |                 first = false;</span>
+<span class="hit">  87        1 |             }</span>
+<span class="neutral">  88        - |         }</span>
+<span class="neutral">  89        - | </span>
+<span class="hit">  90       10 |         f &lt;&lt; &quot;\n&quot;;</span>
+<span class="hit">  91       10 |         cur = cur-&gt;next;</span>
+<span class="neutral">  92        - |     }</span>
+<span class="hit">  93        4 |     f.close();</span>
+<span class="hit">  94        5 | }</span>
+<span class="neutral">  95        - | </span>
+<span class="hit">  96       10 | static int splitByComma(const char* s, char items[][64], int maxItems) {</span>
+<span class="hit">  97       10 |     int count = 0;</span>
+<span class="hit">  98       10 |     int pos = 0;</span>
+<span class="hit">  99       10 |     int len = (int)strlen(s);</span>
+<span class="neutral"> 100        - | </span>
+<span class="hit"> 101       16 |     while (pos &lt;= len &amp;&amp; count &lt; maxItems) {</span>
+<span class="hit"> 102       16 |         int k = 0;</span>
+<span class="hit"> 103       43 |         while (pos &lt; len &amp;&amp; s[pos] != &#x27;,&#x27; &amp;&amp; k &lt; 63) {</span>
+<span class="hit"> 104       27 |             items[count][k++] = s[pos++];</span>
+<span class="neutral"> 105        - |         }</span>
+<span class="hit"> 106       16 |         items[count][k] = 0;</span>
+<span class="hit"> 107       16 |         count++;</span>
+<span class="hit"> 108       16 |         if (pos &lt; len &amp;&amp; s[pos] == &#x27;,&#x27;) pos++;</span>
+<span class="neutral"> 109        - |         else break;</span>
+<span class="neutral"> 110        - |     }</span>
+<span class="hit"> 111       10 |     return count;</span>
+<span class="neutral"> 112        - | }</span>
+<span class="neutral"> 113        - | </span>
+<span class="hit"> 114        6 | void loadRegistry(const char* filename, Registry&amp; r) {</span>
+<span class="hit"> 115        6 |     if (isBinary(filename)) {</span>
+<span class="hit"> 116        1 |         loadBinary(filename,r);</span>
+<span class="hit"> 117        2 |         return;</span>
+<span class="neutral"> 118        - |     }</span>
+<span class="hit"> 119        5 |     ifstream f(filename);</span>
+<span class="hit"> 120        5 |     if (!f) return;</span>
+<span class="neutral"> 121        - | </span>
+<span class="neutral"> 122        - |     char line[4096];</span>
+<span class="hit"> 123       20 |     while (f.getline(line, sizeof(line))) {</span>
+<span class="hit"> 124       20 |         if (strlen(line) == 0) continue;</span>
+<span class="neutral"> 125        - | </span>
+<span class="hit"> 126       14 |         int colon = -1;</span>
+<span class="hit"> 127       79 |         for (int i = 0; line[i]; i++) {</span>
+<span class="hit"> 128       77 |             if (line[i] == &#x27;:&#x27;) { colon = i; break; }</span>
+<span class="neutral"> 129        - |         }</span>
+<span class="hit"> 130       14 |         if (colon &lt; 0) continue;</span>
+<span class="neutral"> 131        - | </span>
+<span class="neutral"> 132        - |         char left[128];</span>
+<span class="hit"> 133       12 |         int k = 0;</span>
+<span class="hit"> 134       53 |         for (int i = 0; i &lt; colon &amp;&amp; line[i] != &#x27; &#x27;; i++) {</span>
+<span class="hit"> 135       41 |             if (k &lt; 127) left[k++] = line[i];</span>
+<span class="neutral"> 136        - |         }</span>
+<span class="hit"> 137       12 |         left[k] = 0;</span>
+<span class="hit"> 138       12 |         if (k &lt; 3 || left[1] != &#x27;_&#x27;) continue;</span>
+<span class="neutral"> 139        - | </span>
+<span class="hit"> 140       10 |         char type = left[0];</span>
+<span class="hit"> 141       10 |         const char* name = left + 2;</span>
+<span class="neutral"> 142        - | </span>
+<span class="hit"> 143       10 |         Entry* e = regCreate(r, name, type);</span>
+<span class="neutral"> 144        - | </span>
+<span class="neutral"> 145        - |         char items[1000][64];</span>
+<span class="hit"> 146       10 |         int n = splitByComma(line + colon + 1, items, 1000);</span>
+<span class="neutral"> 147        - | </span>
+<span class="hit"> 148       26 |         for (int i = 0; i &lt; n; i++) {</span>
+<span class="hit"> 149       16 |             char* s = items[i];</span>
+<span class="hit"> 150       26 |             while (*s == &#x27; &#x27;) s++;</span>
+<span class="hit"> 151       16 |             if (*s == 0) continue;</span>
+<span class="neutral"> 152        - | </span>
+<span class="hit"> 153       15 |             std::string v(s);</span>
+<span class="neutral"> 154        - | </span>
+<span class="hit"> 155       15 |             if (type == &#x27;M&#x27;) e-&gt;arr.addAtEnd(v);</span>
+<span class="hit"> 156        7 |             else if (type == &#x27;F&#x27;) e-&gt;fl.addTail(v);</span>
+<span class="hit"> 157       6* |             else if (type == &#x27;L&#x27;) e-&gt;dl.addTail(v);</span>
+<span class="hit"> 158        6 |             else if (type == &#x27;S&#x27;) e-&gt;st.push(v);</span>
+<span class="hit"> 159        5 |             else if (type == &#x27;Q&#x27;) e-&gt;q.push(v);</span>
+<span class="hit"> 160        4 |             else if (type == &#x27;T&#x27;) e-&gt;tr.insert(v);</span>
+<span class="hit"> 161        1 |             else if (type == &#x27;H&#x27;) {</span>
+<span class="hit"> 162        1 |                 auto pos = v.find(&#x27;=&#x27;);</span>
+<span class="hit"> 163        1 |                 if (pos != std::string::npos) e-&gt;ht.insert(v.substr(0, pos), v.substr(pos + 1));</span>
+<span class="neutral"> 164        - |             }</span>
+<span class="hit"> 165       15 |         }</span>
+<span class="neutral"> 166        - |     }</span>
+<span class="hit"> 167        4 |     f.close();</span>
+<span class="hit"> 168        5 | }</span></pre></html>

@@ -1,0 +1,293 @@
+File '/usr/include/c++/14/bits/move.h'
+Lines executed:26.98% of 126
+No branches
+No calls
+Creating 'move.h.gcov'
+
+File '/usr/include/c++/14/bits/stl_construct.h'
+Lines executed:23.86% of 176
+Branches executed:25.00% of 64
+Taken at least once:15.62% of 64
+Calls executed:17.82% of 101
+Creating 'stl_construct.h.gcov'
+
+File '/usr/include/c++/14/bits/stl_uninitialized.h'
+Lines executed:32.37% of 312
+Branches executed:31.82% of 88
+Taken at least once:22.73% of 88
+Calls executed:22.07% of 213
+Creating 'stl_uninitialized.h.gcov'
+
+File '/usr/include/c++/14/bits/new_allocator.h'
+Lines executed:27.45% of 153
+Branches executed:20.55% of 146
+Taken at least once:10.27% of 146
+Calls executed:19.88% of 161
+Creating 'new_allocator.h.gcov'
+
+File '/usr/include/c++/14/bits/stl_algobase.h'
+Lines executed:22.86% of 140
+Branches executed:18.18% of 44
+Taken at least once:13.64% of 44
+Calls executed:24.14% of 29
+Creating 'stl_algobase.h.gcov'
+
+File '/usr/include/c++/14/bits/stl_vector.h'
+Lines executed:40.08% of 726
+Branches executed:32.20% of 118
+Taken at least once:17.80% of 118
+Calls executed:36.09% of 338
+Creating 'stl_vector.h.gcov'
+
+File '/usr/include/c++/14/bits/alloc_traits.h'
+Lines executed:100.00% of 11
+Branches executed:100.00% of 2
+Taken at least once:50.00% of 2
+Calls executed:28.21% of 78
+Creating 'alloc_traits.h.gcov'
+
+File '/usr/include/c++/14/bits/allocator.h'
+Lines executed:100.00% of 4
+No branches
+Calls executed:49.87% of 395
+Creating 'allocator.h.gcov'
+
+File '/usr/include/c++/14/bits/stl_iterator.h'
+Lines executed:35.06% of 308
+No branches
+Calls executed:31.76% of 85
+Creating 'stl_iterator.h.gcov'
+
+File '/usr/include/c++/14/bits/stl_iterator_base_types.h'
+Lines executed:100.00% of 1
+No branches
+No calls
+Creating 'stl_iterator_base_types.h.gcov'
+
+File '/usr/include/c++/14/bits/stl_iterator_base_funcs.h'
+Lines executed:100.00% of 3
+No branches
+Calls executed:100.00% of 3
+Creating 'stl_iterator_base_funcs.h.gcov'
+
+File '/usr/include/c++/14/bits/basic_string.tcc'
+Lines executed:3.78% of 238
+Branches executed:2.70% of 148
+Taken at least once:1.35% of 148
+Calls executed:3.21% of 187
+Creating 'basic_string.tcc.gcov'
+
+File '/usr/include/c++/14/bits/basic_string.h'
+Lines executed:64.71% of 51
+Branches executed:33.33% of 30
+Taken at least once:26.67% of 30
+Calls executed:40.00% of 50
+Creating 'basic_string.h.gcov'
+
+File '../array.cpp'
+Lines executed:100.00% of 56
+Branches executed:97.14% of 70
+Taken at least once:80.00% of 70
+Calls executed:93.94% of 33
+Creating 'array.cpp.gcov'
+
+File '/usr/include/c++/14/new'
+Lines executed:13.33% of 30
+No branches
+No calls
+Creating 'new.gcov'
+
+File '/usr/include/c++/14/bits/char_traits.h'
+Lines executed:15.00% of 80
+Branches executed:7.69% of 26
+Taken at least once:7.69% of 26
+No calls
+Creating 'char_traits.h.gcov'
+
+File '/usr/include/c++/14/bits/stl_pair.h'
+Lines executed:100.00% of 4
+Branches executed:100.00% of 2
+Taken at least once:50.00% of 2
+Calls executed:85.71% of 7
+Creating 'stl_pair.h.gcov'
+
+File '/usr/include/c++/14/bits/ptr_traits.h'
+Lines executed:37.50% of 16
+No branches
+No calls
+Creating 'ptr_traits.h.gcov'
+
+File '/usr/include/c++/14/bits/vector.tcc'
+Lines executed:27.19% of 342
+Branches executed:25.00% of 72
+Taken at least once:16.67% of 72
+Calls executed:21.74% of 161
+Creating 'vector.tcc.gcov'
+
+File '../binary_storage.cpp'
+Lines executed:94.12% of 85
+Branches executed:92.55% of 188
+Taken at least once:55.85% of 188
+Calls executed:72.22% of 144
+Creating 'binary_storage.cpp.gcov'
+
+File '/usr/include/c++/14/bits/cpp_type_traits.h'
+Lines executed:0.00% of 2
+No branches
+No calls
+Creating 'cpp_type_traits.h.gcov'
+
+File '/usr/include/c++/14/bits/deque.tcc'
+Lines executed:0.00% of 42
+Branches executed:0.00% of 10
+Taken at least once:0.00% of 10
+Calls executed:0.00% of 19
+Creating 'deque.tcc.gcov'
+
+File '/usr/include/c++/14/bits/stl_deque.h'
+Lines executed:77.95% of 127
+Branches executed:90.00% of 20
+Taken at least once:55.00% of 20
+Calls executed:69.64% of 56
+Creating 'stl_deque.h.gcov'
+
+File '/usr/include/c++/14/bits/stl_queue.h'
+Lines executed:100.00% of 11
+No branches
+Calls executed:100.00% of 5
+Creating 'stl_queue.h.gcov'
+
+File '../complete_binary_tree.cpp'
+Lines executed:99.30% of 143
+Branches executed:98.28% of 116
+Taken at least once:75.00% of 116
+Calls executed:92.94% of 85
+Creating 'complete_binary_tree.cpp.gcov'
+
+File '../complete_binary_tree.h'
+Lines executed:100.00% of 3
+No branches
+Calls executed:100.00% of 1
+Creating 'complete_binary_tree.h.gcov'
+
+File '../dlist.cpp'
+Lines executed:98.35% of 121
+Branches executed:93.44% of 122
+Taken at least once:72.95% of 122
+Calls executed:81.25% of 48
+Creating 'dlist.cpp.gcov'
+
+File '../dlist.h'
+No executable lines
+No branches
+No calls
+Removing 'dlist.h.gcov'
+
+File '../hash_table.cpp'
+Lines executed:96.00% of 100
+Branches executed:96.55% of 116
+Taken at least once:79.31% of 116
+Calls executed:87.76% of 49
+Creating 'hash_table.cpp.gcov'
+
+File '../hash_table.h'
+No executable lines
+No branches
+No calls
+Removing 'hash_table.h.gcov'
+
+File '/usr/include/c++/14/ext/string_conversions.h'
+Lines executed:82.35% of 17
+Branches executed:100.00% of 18
+Taken at least once:50.00% of 18
+Calls executed:57.14% of 7
+Creating 'string_conversions.h.gcov'
+
+File '../main.cpp'
+Lines executed:91.17% of 351
+Branches executed:84.95% of 1236
+Taken at least once:49.11% of 1236
+Calls executed:73.11% of 476
+Creating 'main.cpp.gcov'
+
+File '../queue.cpp'
+Lines executed:97.30% of 37
+Branches executed:89.47% of 38
+Taken at least once:65.79% of 38
+Calls executed:85.00% of 20
+Creating 'queue.cpp.gcov'
+
+File '../queue.h'
+No executable lines
+No branches
+No calls
+Removing 'queue.h.gcov'
+
+File '../registry.cpp'
+Lines executed:100.00% of 36
+Branches executed:88.89% of 18
+Taken at least once:72.22% of 18
+Calls executed:81.82% of 11
+Creating 'registry.cpp.gcov'
+
+File '../registry.h'
+Lines executed:100.00% of 3
+Branches executed:100.00% of 12
+Taken at least once:50.00% of 12
+Calls executed:53.85% of 13
+Creating 'registry.h.gcov'
+
+File '../slist.cpp'
+Lines executed:99.24% of 132
+Branches executed:94.20% of 138
+Taken at least once:71.01% of 138
+Calls executed:83.64% of 55
+Creating 'slist.cpp.gcov'
+
+File '../slist.h'
+No executable lines
+No branches
+No calls
+Removing 'slist.h.gcov'
+
+File '../stack.cpp'
+Lines executed:96.97% of 33
+Branches executed:88.24% of 34
+Taken at least once:61.76% of 34
+Calls executed:85.00% of 20
+Creating 'stack.cpp.gcov'
+
+File '../stack.h'
+No executable lines
+No branches
+No calls
+Removing 'stack.h.gcov'
+
+File '../storage.cpp'
+Lines executed:97.48% of 119
+Branches executed:91.80% of 244
+Taken at least once:65.16% of 244
+Calls executed:80.49% of 123
+Creating 'storage.cpp.gcov'
+
+File '/usr/include/c++/14/initializer_list'
+Lines executed:100.00% of 12
+No branches
+Calls executed:100.00% of 6
+Creating 'initializer_list.gcov'
+
+File '../tests.cpp'
+Lines executed:100.00% of 162
+Branches executed:80.05% of 1524
+Taken at least once:41.27% of 1524
+Calls executed:55.07% of 1440
+Creating 'tests.cpp.gcov'
+
+File '/usr/include/c++/14/bits/charconv.h'
+Lines executed:65.38% of 26
+Branches executed:66.67% of 12
+Taken at least once:50.00% of 12
+No calls
+Creating 'charconv.h.gcov'
+
+Lines executed:53.35% of 4339

@@ -1,0 +1,9 @@
+cpp/build/
+go/coverage.out
+data.txt
+*.tmp
+lint_cpp.sh
+run_cpp.sh
+run_go.sh
+
+data.bin

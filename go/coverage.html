@@ -1,0 +1,1310 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>lab1: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">lab1/array.go (100.0%)</option>
+				
+				<option value="file1">lab1/dlist.go (100.0%)</option>
+				
+				<option value="file2">lab1/hash.go (100.0%)</option>
+				
+				<option value="file3">lab1/main.go (99.6%)</option>
+				
+				<option value="file4">lab1/queue.go (100.0%)</option>
+				
+				<option value="file5">lab1/registry.go (98.1%)</option>
+				
+				<option value="file6">lab1/slist.go (100.0%)</option>
+				
+				<option value="file7">lab1/stack.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package main
+
+import "fmt"
+
+type Array struct {
+        data []string
+}
+
+func (a *Array) Push(val string) <span class="cov8" title="1">{ // добавление в конец
+        a.data = append(a.data, val)
+}</span>
+
+func (a *Array) PushAt(idx int, val string) <span class="cov8" title="1">{ // вставка по индексу
+        if idx &lt; 0 || idx &gt; len(a.data) </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">a.data = append(a.data[:idx], append([]string{val}, a.data[idx:]...)...)</span>
+}
+
+func (a *Array) RemoveAt(idx int) <span class="cov8" title="1">{ //удаление по индексу
+        if idx &lt; 0 || idx &gt;= len(a.data) </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">a.data = append(a.data[:idx], a.data[idx+1:]...)</span>
+}
+
+func (a *Array) Set(idx int, val string) <span class="cov8" title="1">{ // замена по индексу
+        if idx &gt;= 0 &amp;&amp; idx &lt; len(a.data) </span><span class="cov8" title="1">{
+                a.data[idx] = val
+        }</span>
+}
+
+func (a *Array) Get(idx int) (string, bool) <span class="cov8" title="1">{ // чтение по индексу
+        if idx &gt;= 0 &amp;&amp; idx &lt; len(a.data) </span><span class="cov8" title="1">{
+                return a.data[idx], true
+        }</span>
+        <span class="cov8" title="1">return "", false</span>
+}
+
+func (a *Array) Print() <span class="cov8" title="1">{
+        fmt.Println(a.data)
+}</span>
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package main
+
+import "fmt"
+
+type DNode struct {
+        Data string
+        Prev *DNode
+        Next *DNode
+}
+
+type DList struct {
+        Head *DNode
+        Tail *DNode
+        Size int
+}
+
+func (l *DList) Push(val string) <span class="cov8" title="1">{ // добавление в конец
+        n := &amp;DNode{Data: val, Prev: l.Tail}
+        if l.Tail != nil </span><span class="cov8" title="1">{
+                l.Tail.Next = n
+        }</span> else<span class="cov8" title="1"> {
+                l.Head = n
+        }</span>
+        <span class="cov8" title="1">l.Tail = n
+        l.Size++</span>
+}
+
+func (l *DList) AddHead(val string) <span class="cov8" title="1">{ // добавление в начало
+        n := &amp;DNode{Data: val, Next: l.Head}
+        if l.Head != nil </span><span class="cov8" title="1">{
+                l.Head.Prev = n
+        }</span> else<span class="cov8" title="1"> {
+                l.Tail = n
+        }</span>
+        <span class="cov8" title="1">l.Head = n
+        l.Size++</span>
+}
+
+func (l *DList) InsertAfterValue(val, newVal string) <span class="cov8" title="1">{ // добавление после значения
+        cur := l.Head
+        for cur != nil &amp;&amp; cur.Data != val </span><span class="cov8" title="1">{
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">if cur == nil </span><span class="cov8" title="1">{
+                return // не найдено
+        }</span>
+
+        <span class="cov8" title="1">n := &amp;DNode{Data: newVal, Prev: cur, Next: cur.Next}
+        if cur.Next != nil </span><span class="cov8" title="1">{
+                cur.Next.Prev = n
+        }</span> else<span class="cov8" title="1"> {
+                l.Tail = n // вставили после хвоста
+        }</span>
+        <span class="cov8" title="1">cur.Next = n
+        l.Size++</span>
+}
+
+func (l *DList) InsertBeforeValue(val, newVal string) <span class="cov8" title="1">{ // добавление перед значением
+        cur := l.Head
+        for cur != nil &amp;&amp; cur.Data != val </span><span class="cov8" title="1">{
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">if cur == nil </span><span class="cov8" title="1">{
+                return // не найдено
+        }</span>
+
+        <span class="cov8" title="1">n := &amp;DNode{Data: newVal, Prev: cur.Prev, Next: cur}
+        if cur.Prev != nil </span><span class="cov8" title="1">{
+                cur.Prev.Next = n
+        }</span> else<span class="cov8" title="1"> {
+                l.Head = n // вставили перед головой
+        }</span>
+        <span class="cov8" title="1">cur.Prev = n
+        l.Size++</span>
+}
+
+func (l *DList) RemoveHead() <span class="cov8" title="1">{ // удаление из начала
+        if l.Head == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">l.Head = l.Head.Next
+        if l.Head != nil </span><span class="cov8" title="1">{
+                l.Head.Prev = nil
+        }</span> else<span class="cov8" title="1"> {
+                l.Tail = nil
+        }</span>
+        <span class="cov8" title="1">l.Size--</span>
+}
+
+func (l *DList) RemoveTail() <span class="cov8" title="1">{ // удаление из конца
+        if l.Tail == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">l.Tail = l.Tail.Prev
+        if l.Tail != nil </span><span class="cov8" title="1">{
+                l.Tail.Next = nil
+        }</span> else<span class="cov8" title="1"> {
+                l.Head = nil
+        }</span>
+        <span class="cov8" title="1">l.Size--</span>
+}
+
+func (l *DList) RemoveValue(val string) <span class="cov8" title="1">{ // удаление первого вхождения
+        cur := l.Head
+        for cur != nil &amp;&amp; cur.Data != val </span><span class="cov8" title="1">{
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">if cur == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">if cur.Prev != nil </span><span class="cov8" title="1">{
+                cur.Prev.Next = cur.Next
+        }</span> else<span class="cov8" title="1"> {
+                l.Head = cur.Next
+        }</span>
+        <span class="cov8" title="1">if cur.Next != nil </span><span class="cov8" title="1">{
+                cur.Next.Prev = cur.Prev
+        }</span> else<span class="cov8" title="1"> {
+                l.Tail = cur.Prev
+        }</span>
+        <span class="cov8" title="1">l.Size--</span>
+}
+
+func (l *DList) RemoveBeforeValue(val string) <span class="cov8" title="1">{ // удаление перед значением
+        cur := l.Head
+        for cur != nil &amp;&amp; cur.Data != val </span><span class="cov8" title="1">{ // ищем узел с искомым значением
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">if cur == nil || cur.Prev == nil </span><span class="cov8" title="1">{
+                return // не найдено или значение в голове — перед ним никого нет
+        }</span>
+
+        <span class="cov8" title="1">tmp := cur.Prev // узел, который удаляем
+        if tmp.Prev != nil </span><span class="cov8" title="1">{
+                tmp.Prev.Next = cur // перекидываем ссылки соседей
+                cur.Prev = tmp.Prev
+        }</span> else<span class="cov8" title="1"> {
+                l.Head = cur // удаляли голову — обновляем голову
+                cur.Prev = nil
+        }</span>
+        <span class="cov8" title="1">l.Size--</span>
+}
+
+func (l *DList) RemoveAfterValue(val string) <span class="cov8" title="1">{ // удаление после значения
+        cur := l.Head
+        for cur != nil &amp;&amp; cur.Data != val </span><span class="cov8" title="1">{ // ищем узел с искомым значением
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">if cur == nil || cur.Next == nil </span><span class="cov8" title="1">{
+                return // не найдено или после него никого нет
+        }</span>
+
+        <span class="cov8" title="1">tmp := cur.Next // узел, который удаляем
+        if tmp.Next != nil </span><span class="cov8" title="1">{
+                tmp.Next.Prev = cur // перекидываем ссылки соседей
+                cur.Next = tmp.Next
+        }</span> else<span class="cov8" title="1"> {
+                l.Tail = cur // удаляли хвост — обновляем хвост
+                cur.Next = nil
+        }</span>
+        <span class="cov8" title="1">l.Size--</span>
+}
+
+func (l *DList) Search(val string) int <span class="cov8" title="1">{ // поиск по значению
+        cur := l.Head
+        idx := 0
+        for cur != nil </span><span class="cov8" title="1">{
+                if cur.Data == val </span><span class="cov8" title="1">{
+                        return idx
+                }</span>
+                <span class="cov8" title="1">cur = cur.Next
+                idx++</span>
+        }
+        <span class="cov8" title="1">return -1</span>
+}
+
+func (l *DList) Print() <span class="cov8" title="1">{
+        cur := l.Head
+        for cur != nil </span><span class="cov8" title="1">{
+                fmt.Printf("%s ", cur.Data)
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">fmt.Println()</span>
+}
+
+func (l *DList) PrintBackward() <span class="cov8" title="1">{ // вывод в обратном порядке
+        cur := l.Tail
+        for cur != nil </span><span class="cov8" title="1">{
+                fmt.Printf("%s ", cur.Data)
+                cur = cur.Prev
+        }</span>
+        <span class="cov8" title="1">fmt.Println()</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package main
+
+type slot struct {
+        key, value string
+        state      int // 0 — пустая, 1 — занята, 2 — удалена
+}
+
+// HashTable — открытая адресация: method=1 линейное, method=2 двойное хеширование.
+type HashTable struct {
+        table                    []slot
+        size, method, collisions int
+}
+
+func nextPrime(n int) int <span class="cov8" title="1">{
+        for </span><span class="cov8" title="1">{
+                if n &lt; 2 </span><span class="cov8" title="1">{
+                        n = 2
+                }</span>
+                <span class="cov8" title="1">prime := true
+                for i := 2; i &lt;= n/i; i++ </span><span class="cov8" title="1">{
+                        if n%i == 0 </span><span class="cov8" title="1">{
+                                prime = false
+                                break</span>
+                        }
+                }
+                <span class="cov8" title="1">if prime </span><span class="cov8" title="1">{
+                        return n
+                }</span>
+                <span class="cov8" title="1">n++</span>
+        }
+}
+func NewHashTable(capacity, method int) *HashTable <span class="cov8" title="1">{
+        return &amp;HashTable{table: make([]slot, nextPrime(capacity)), method: method}
+}</span>
+func (h *HashTable) position(key string, i int) int <span class="cov8" title="1">{
+        var a uint64 = 5381
+        var b uint64
+        for _, c := range []byte(key) </span><span class="cov8" title="1">{
+                a = a*33 + uint64(c)
+                b = b*65599 + uint64(c)
+        }</span>
+        <span class="cov8" title="1">n := uint64(len(h.table))
+        step := uint64(1)
+        if h.method != 1 </span><span class="cov8" title="1">{
+                step = b % n
+                if step == 0 </span><span class="cov8" title="1">{
+                        step = 1
+                }</span>
+        }
+        <span class="cov8" title="1">return int((a%n + uint64(i)*step) % n)</span>
+}
+func (h *HashTable) Insert(key, value string) <span class="cov8" title="1">{
+        if (h.size+1)*10 &gt;= len(h.table)*9 </span><span class="cov8" title="1">{
+                old := h.table
+                h.table = make([]slot, nextPrime(len(old)*2))
+                h.size = 0
+                for _, s := range old </span><span class="cov8" title="1">{
+                        if s.state == 1 </span><span class="cov8" title="1">{
+                                h.Insert(s.key, s.value)
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">free := -1
+        for i := 0; i &lt; len(h.table); i++ </span><span class="cov8" title="1">{
+                p := h.position(key, i)
+                s := &amp;h.table[p]
+                if s.state == 1 &amp;&amp; s.key == key </span><span class="cov8" title="1">{
+                        s.value = value
+                        return
+                }</span>
+                <span class="cov8" title="1">if s.state != 1 &amp;&amp; free &lt; 0 </span><span class="cov8" title="1">{
+                        free = p
+                }</span>
+                <span class="cov8" title="1">if s.state == 0 </span><span class="cov8" title="1">{
+                        break</span>
+                }
+                <span class="cov8" title="1">if s.state == 1 </span><span class="cov8" title="1">{
+                        h.collisions++
+                }</span>
+        }
+        <span class="cov8" title="1">h.table[free] = slot{key, value, 1}
+        h.size++</span>
+}
+func (h *HashTable) find(key string) int <span class="cov8" title="1">{
+        for i := 0; i &lt; len(h.table); i++ </span><span class="cov8" title="1">{
+                p := h.position(key, i)
+                s := h.table[p]
+                if s.state == 0 </span><span class="cov8" title="1">{
+                        break</span>
+                }
+                <span class="cov8" title="1">if s.state == 1 &amp;&amp; s.key == key </span><span class="cov8" title="1">{
+                        return p
+                }</span>
+        }
+        <span class="cov8" title="1">return -1</span>
+}
+func (h *HashTable) Search(key string) bool <span class="cov8" title="1">{ return h.find(key) &gt;= 0 }</span>
+func (h *HashTable) Get(key string) string <span class="cov8" title="1">{
+        if i := h.find(key); i &gt;= 0 </span><span class="cov8" title="1">{
+                return h.table[i].value
+        }</span>
+        <span class="cov8" title="1">return ""</span>
+}
+func (h *HashTable) Remove(key string) <span class="cov8" title="1">{
+        if i := h.find(key); i &gt;= 0 </span><span class="cov8" title="1">{
+                h.table[i].state = 2
+                h.size--
+        }</span>
+}
+func (h *HashTable) Size() int       <span class="cov8" title="1">{ return h.size }</span>
+func (h *HashTable) Collisions() int <span class="cov8" title="1">{ return h.collisions }</span>
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package main
+
+import (
+        "bufio"
+        "fmt"
+        "os"
+        "strconv"
+        "strings"
+)
+
+// Точка входа (поддерживает и интерактивный режим, и флаги --file/--query)
+func main() <span class="cov8" title="1">{
+        filename := "data.txt"
+        query := ""
+
+        // Разбор аргументов командной строки
+        args := os.Args[1:]
+        for i := 0; i &lt; len(args); i++ </span><span class="cov8" title="1">{
+                if args[i] == "--file" &amp;&amp; i+1 &lt; len(args) </span><span class="cov8" title="1">{
+                        filename = args[i+1]
+                        i++
+                }</span> else<span class="cov8" title="1"> if args[i] == "--query" &amp;&amp; i+1 &lt; len(args) </span><span class="cov8" title="1">{
+                        query = args[i+1]
+                        i++
+                }</span>
+        }
+
+        <span class="cov8" title="1">reg := &amp;Registry{}
+        reg.Load(filename)
+
+        // РЕЖИМ 1: Одиночная команда (через --query)
+        if query != "" </span><span class="cov8" title="1">{
+                words := strings.Fields(query)
+                if len(words) &gt; 0 </span><span class="cov8" title="1">{
+                        changed := processCommand(words, reg)
+                        if changed </span><span class="cov8" title="1">{
+                                reg.Save(filename) // автосохранение, если данные изменились
+                        }</span>
+                }
+                <span class="cov8" title="1">return</span> // выход из программы после выполнения одной команды
+        }
+
+        // РЕЖИМ 2: Интерактивная консоль (если нет флагов)
+        <span class="cov8" title="1">fmt.Println("=== Named structures interface (Go) ===")
+        fmt.Println("Type HELP for commands, EXIT to quit.")
+
+        scanner := bufio.NewScanner(os.Stdin)
+        for </span><span class="cov8" title="1">{
+                fmt.Print("&gt; ")
+                if !scanner.Scan() </span><span class="cov8" title="1">{
+                        break</span>
+                }
+                <span class="cov8" title="1">line := scanner.Text()
+                if line == "" </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+
+                <span class="cov8" title="1">words := strings.Fields(line)
+                if len(words) == 0 </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+
+                <span class="cov8" title="1">cmd := words[0]
+                if cmd == "EXIT" || cmd == "exit" </span><span class="cov8" title="1">{
+                        reg.Save(filename)
+                        fmt.Println("Данные сохранены. Выход.")
+                        break</span>
+                }
+
+                <span class="cov8" title="1">changed := processCommand(words, reg)
+                if changed </span><span class="cov8" title="1">{
+                        reg.Save(filename)
+                }</span>
+        }
+
+        <span class="cov8" title="1">if err := scanner.Err(); err != nil </span><span class="cov0" title="0">{
+                fmt.Println("Ошибка при чтении ввода:", err)
+        }</span>
+}
+
+// Обработчик команд
+func processCommand(w []string, reg *Registry) bool <span class="cov8" title="1">{
+        if len(w) == 0 </span><span class="cov8" title="1">{
+                return false
+        }</span>
+        <span class="cov8" title="1">cmd := w[0]
+        changed := false
+
+        // Массив (M)
+        if cmd == "MPUSH" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                e := reg.GetOrCreate(w[1], 'M')
+                if e != nil </span><span class="cov8" title="1">{
+                        e.Arr.Push(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "MPUSHAT" &amp;&amp; len(w) &gt;= 4 </span><span class="cov8" title="1">{
+                e := reg.GetOrCreate(w[1], 'M')
+                if e != nil </span><span class="cov8" title="1">{
+                        e.Arr.PushAt(parseInt(w[2]), w[3])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "MDEL" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'M' </span><span class="cov8" title="1">{
+                        e.Arr.RemoveAt(parseInt(w[2]))
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "MSET" &amp;&amp; len(w) &gt;= 4 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'M' </span><span class="cov8" title="1">{
+                        e.Arr.Set(parseInt(w[2]), w[3])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "MGET" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'M' </span><span class="cov8" title="1">{
+                        if v, ok := e.Arr.Get(parseInt(w[2])); ok </span><span class="cov8" title="1">{
+                                fmt.Println("Value:", v)
+                        }</span> else<span class="cov8" title="1"> {
+                                fmt.Println("ERROR: index out of range")
+                        }</span>
+                }
+        } else<span class="cov8" title="1"> if cmd == "MPRINT" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'M' </span><span class="cov8" title="1">{
+                        e.Arr.Print()
+                }</span>
+
+        } else<span class="cov8" title="1"> if cmd == "MLEN" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'M' </span><span class="cov8" title="1">{
+                        fmt.Println("len =", len(e.Arr.data))
+                }</span>
+
+                // Односвязный (F)
+        } else<span class="cov8" title="1"> if cmd == "FPUSH" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                e := reg.GetOrCreate(w[1], 'F')
+                if e != nil </span><span class="cov8" title="1">{
+                        e.Fwd.Push(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "FADDH" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                e := reg.GetOrCreate(w[1], 'F')
+                if e != nil </span><span class="cov8" title="1">{
+                        e.Fwd.AddHead(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "FINSB" &amp;&amp; len(w) &gt;= 4 </span><span class="cov8" title="1">{ // Вставка перед значением
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'F' </span><span class="cov8" title="1">{
+                        e.Fwd.InsertBeforeValue(w[2], w[3])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "FINSA" &amp;&amp; len(w) &gt;= 4 </span><span class="cov8" title="1">{ // Вставка после значения
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'F' </span><span class="cov8" title="1">{
+                        e.Fwd.InsertAfterValue(w[2], w[3])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "FDEL" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'F' </span><span class="cov8" title="1">{
+                        e.Fwd.RemoveValue(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "FDELBEFORE" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'F' </span><span class="cov8" title="1">{
+                        e.Fwd.RemoveBeforeValue(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "FDELAFTER" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'F' </span><span class="cov8" title="1">{
+                        e.Fwd.RemoveAfterValue(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "FDELH" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'F' </span><span class="cov8" title="1">{
+                        e.Fwd.RemoveHead()
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "FDELT" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'F' </span><span class="cov8" title="1">{
+                        e.Fwd.RemoveTail()
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "FGET" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'F' </span><span class="cov8" title="1">{
+                        fmt.Println("Index:", e.Fwd.Search(w[2]))
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "FPRINT" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'F' </span><span class="cov8" title="1">{
+                        e.Fwd.Print()
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "FLEN" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'F' </span><span class="cov8" title="1">{
+                        fmt.Println("len =", e.Fwd.Size)
+                }</span>
+
+                // Двусвязный (L)
+        } else<span class="cov8" title="1"> if cmd == "LPUSH" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                e := reg.GetOrCreate(w[1], 'L')
+                if e != nil </span><span class="cov8" title="1">{
+                        e.Dbl.Push(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "LADDH" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                e := reg.GetOrCreate(w[1], 'L')
+                if e != nil </span><span class="cov8" title="1">{
+                        e.Dbl.AddHead(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "LINSB" &amp;&amp; len(w) &gt;= 4 </span><span class="cov8" title="1">{ // Вставка перед значением
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'L' </span><span class="cov8" title="1">{
+                        e.Dbl.InsertBeforeValue(w[2], w[3])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "LINSA" &amp;&amp; len(w) &gt;= 4 </span><span class="cov8" title="1">{ // Вставка после значения
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'L' </span><span class="cov8" title="1">{
+                        e.Dbl.InsertAfterValue(w[2], w[3])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "LDEL" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'L' </span><span class="cov8" title="1">{
+                        e.Dbl.RemoveValue(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "LDELBEFORE" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'L' </span><span class="cov8" title="1">{
+                        e.Dbl.RemoveBeforeValue(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "LDELAFTER" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'L' </span><span class="cov8" title="1">{
+                        e.Dbl.RemoveAfterValue(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "LDELH" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'L' </span><span class="cov8" title="1">{
+                        e.Dbl.RemoveHead()
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "LDELT" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'L' </span><span class="cov8" title="1">{
+                        e.Dbl.RemoveTail()
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "LGET" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'L' </span><span class="cov8" title="1">{
+                        fmt.Println("Index:", e.Dbl.Search(w[2]))
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "LPRINT" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'L' </span><span class="cov8" title="1">{
+                        e.Dbl.Print()
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "LPRINTB" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'L' </span><span class="cov8" title="1">{
+                        e.Dbl.PrintBackward()
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "LLEN" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'L' </span><span class="cov8" title="1">{
+                        fmt.Println("len =", e.Dbl.Size)
+                }</span>
+
+                // Стек (S)
+        } else<span class="cov8" title="1"> if cmd == "SPUSH" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                e := reg.GetOrCreate(w[1], 'S')
+                if e != nil </span><span class="cov8" title="1">{
+                        e.Stk.Push(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "SPOP" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'S' </span><span class="cov8" title="1">{
+                        e.Stk.Pop()
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "SPEEK" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'S' </span><span class="cov8" title="1">{
+                        if v, ok := e.Stk.Peek(); ok </span><span class="cov8" title="1">{
+                                fmt.Println("Top:", v)
+                        }</span> else<span class="cov8" title="1"> {
+                                fmt.Println("ERROR: stack is empty")
+                        }</span>
+                }
+        } else<span class="cov8" title="1"> if cmd == "SPRINT" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'S' </span><span class="cov8" title="1">{
+                        e.Stk.Print()
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "SLEN" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'S' </span><span class="cov8" title="1">{
+                        fmt.Println("len =", len(e.Stk.data))
+                }</span>
+
+                // Очередь (Q)
+        } else<span class="cov8" title="1"> if cmd == "QPUSH" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                e := reg.GetOrCreate(w[1], 'Q')
+                if e != nil </span><span class="cov8" title="1">{
+                        e.Que.Push(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "QPOP" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'Q' </span><span class="cov8" title="1">{
+                        e.Que.Pop()
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "QPEEK" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'Q' </span><span class="cov8" title="1">{
+                        if v, ok := e.Que.Peek(); ok </span><span class="cov8" title="1">{
+                                fmt.Println("Front:", v)
+                        }</span> else<span class="cov8" title="1"> {
+                                fmt.Println("ERROR: queue is empty")
+                        }</span>
+                }
+        } else<span class="cov8" title="1"> if cmd == "QPRINT" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'Q' </span><span class="cov8" title="1">{
+                        e.Que.Print()
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "QLEN" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'Q' </span><span class="cov8" title="1">{
+                        fmt.Println("len =", len(e.Que.data))
+                }</span>
+
+                // Хеш-таблица (H)
+        } else<span class="cov8" title="1"> if cmd == "HPUT" &amp;&amp; len(w) &gt;= 4 </span><span class="cov8" title="1">{
+                if e := reg.GetOrCreate(w[1], 'H'); e != nil </span><span class="cov8" title="1">{
+                        e.Hash.Insert(w[2], w[3])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "HGET" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'H' </span><span class="cov8" title="1">{
+                        fmt.Printf("H[%s] = %s\n", w[2], e.Hash.Get(w[2]))
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "HDEL" &amp;&amp; len(w) &gt;= 3 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'H' </span><span class="cov8" title="1">{
+                        e.Hash.Remove(w[2])
+                        changed = true
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "HLEN" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'H' </span><span class="cov8" title="1">{
+                        fmt.Println("len =", e.Hash.Size())
+                }</span>
+        } else<span class="cov8" title="1"> if cmd == "HPRINT" &amp;&amp; len(w) &gt;= 2 </span><span class="cov8" title="1">{
+                if e := reg.Find(w[1]); e != nil &amp;&amp; e.Type == 'H' </span><span class="cov8" title="1">{
+                        printHash(e.Hash)
+                }</span>
+
+                // Общие
+        } else<span class="cov8" title="1"> if cmd == "PRINT" </span><span class="cov8" title="1">{
+                reg.PrintAll()
+        }</span> else<span class="cov8" title="1"> if cmd == "HELP" </span><span class="cov8" title="1">{
+                printHelp()
+        }</span> else<span class="cov8" title="1"> {
+                fmt.Println("ERROR: unknown command")
+        }</span>
+
+        <span class="cov8" title="1">return changed</span>
+}
+
+// Вспомогательная функция для перевода строки в число (для индексов)
+func parseInt(s string) int <span class="cov8" title="1">{
+        v, _ := strconv.Atoi(s)
+        return v
+}</span>
+
+// Вывод справки
+func printHelp() <span class="cov8" title="1">{
+        fmt.Println("=== Команды ===")
+        fmt.Println("Массив   (M): MPUSH &lt;имя&gt; v | MPUSHAT &lt;имя&gt; i v | MDEL &lt;имя&gt; i | MSET &lt;имя&gt; i v")
+        fmt.Println("              MGET &lt;имя&gt; i | MLEN &lt;имя&gt; | MPRINT &lt;имя&gt;")
+        fmt.Println("Список   (F): FPUSH &lt;имя&gt; v | FADDH &lt;имя&gt; v | FDEL &lt;имя&gt; v | FDELH &lt;имя&gt; | FDELT &lt;имя&gt;")
+        fmt.Println("              FGET &lt;имя&gt; v | FLEN &lt;имя&gt; | FPRINT &lt;имя&gt;")
+        fmt.Println("Список   (L): LPUSH &lt;имя&gt; v | LADDH &lt;имя&gt; v | LDEL &lt;имя&gt; v | LDELH &lt;имя&gt; | LDELT &lt;имя&gt;")
+        fmt.Println("              LGET &lt;имя&gt; v | LLEN &lt;имя&gt; | LPRINT &lt;имя&gt; | LPRINTB &lt;имя&gt;")
+        fmt.Println("Стек     (S): SPUSH &lt;имя&gt; v | SPOP &lt;имя&gt; | SPEEK &lt;имя&gt; | SLEN &lt;имя&gt; | SPRINT &lt;имя&gt;")
+        fmt.Println("Очередь  (Q): QPUSH &lt;имя&gt; v | QPOP &lt;имя&gt; | QPEEK &lt;имя&gt; | QLEN &lt;имя&gt; | QPRINT &lt;имя&gt;")
+        fmt.Println("              FINSB/FINSA &lt;имя&gt; v new | FDELBEFORE/FDELAFTER &lt;имя&gt; v")
+        fmt.Println("              LINSB/LINSA &lt;имя&gt; v new | LDELBEFORE/LDELAFTER &lt;имя&gt; v")
+        fmt.Println("Хеш-таб  (H): HPUT &lt;имя&gt; k v | HGET &lt;имя&gt; k | HDEL &lt;имя&gt; k | HLEN &lt;имя&gt; | HPRINT &lt;имя&gt;")
+        fmt.Println("Общие       : PRINT | HELP | EXIT")
+}</span>
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package main
+
+import "fmt"
+
+type Queue struct {
+        data []string
+}
+
+func (q *Queue) Push(val string) <span class="cov8" title="1">{ // добавление в конец
+        q.data = append(q.data, val)
+}</span>
+
+func (q *Queue) Pop() <span class="cov8" title="1">{ // удаление из начала
+        if len(q.data) == 0 </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">q.data = q.data[1:]</span>
+}
+
+func (q *Queue) Peek() (string, bool) <span class="cov8" title="1">{ // просмотр начала
+        if len(q.data) == 0 </span><span class="cov8" title="1">{
+                return "", false
+        }</span>
+        <span class="cov8" title="1">return q.data[0], true</span>
+}
+
+func (q *Queue) Print() <span class="cov8" title="1">{
+        fmt.Println(q.data)
+}</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package main
+
+import (
+        "encoding/json"
+        "fmt"
+        "os"
+        "strings"
+)
+
+type Entry struct {
+        Name string
+        Type byte // 'M','F','L','S','Q','H'
+        Arr  Array
+        Fwd  SList
+        Dbl  DList
+        Stk  Stack
+        Que  Queue
+        Hash *HashTable
+}
+
+type Registry struct {
+        entries []*Entry
+}
+
+func (r *Registry) Find(name string) *Entry <span class="cov8" title="1">{
+        for _, e := range r.entries </span><span class="cov8" title="1">{
+                if e.Name == name </span><span class="cov8" title="1">{
+                        return e
+                }</span>
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (r *Registry) GetOrCreate(name string, typ byte) *Entry <span class="cov8" title="1">{
+        e := r.Find(name)
+        if e != nil </span><span class="cov8" title="1">{
+                if e.Type != typ </span><span class="cov8" title="1">{
+                        fmt.Printf("ERROR: name '%s' used for another type\n", name)
+                        return nil
+                }</span>
+                <span class="cov8" title="1">return e</span>
+        }
+        <span class="cov8" title="1">if !strings.ContainsRune("MFLSQH", rune(typ)) || name == "" || strings.ContainsAny(name, ":\r\n") </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">e = &amp;Entry{Name: name, Type: typ}
+        if typ == 'H' </span><span class="cov8" title="1">{
+                e.Hash = NewHashTable(11, 1)
+        }</span>
+        <span class="cov8" title="1">r.entries = append(r.entries, e)
+        return e</span>
+}
+
+func (r *Registry) Save(filename string) <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                fmt.Println("ERROR: cannot save file")
+                return
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        for _, e := range r.entries </span><span class="cov8" title="1">{
+                prefix := string(e.Type) + "_"
+                line := prefix + e.Name + " : "
+
+                var parts []string
+                switch e.Type </span>{
+                case 'M':<span class="cov8" title="1">
+                        parts = append(parts, e.Arr.data...)</span>
+                case 'F':<span class="cov8" title="1">
+                        cur := e.Fwd.Head
+                        for cur != nil </span><span class="cov8" title="1">{
+                                parts = append(parts, cur.Data)
+                                cur = cur.Next
+                        }</span>
+                case 'L':<span class="cov8" title="1">
+                        cur := e.Dbl.Head
+                        for cur != nil </span><span class="cov8" title="1">{
+                                parts = append(parts, cur.Data)
+                                cur = cur.Next
+                        }</span>
+                case 'S':<span class="cov8" title="1">
+                        // Сохраняем снизу вверх
+                        parts = append(parts, e.Stk.data...)</span>
+                case 'Q':<span class="cov8" title="1">
+                        parts = append(parts, e.Que.data...)</span>
+                case 'H':<span class="cov8" title="1">
+                        for _, item := range e.Hash.table </span><span class="cov8" title="1">{
+                                if item.state == 1 </span><span class="cov8" title="1">{
+                                        parts = append(parts, item.key, item.value)
+                                }</span>
+                        }
+                }
+                <span class="cov8" title="1">line += encodeParts(parts)
+                if _, err := file.WriteString(line + "\n"); err != nil </span><span class="cov0" title="0">{
+                        fmt.Println("ERROR: cannot write file")
+                        return
+                }</span>
+        }
+}
+
+func (r *Registry) Load(filename string) <span class="cov8" title="1">{
+        raw, err := os.ReadFile(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">r.entries = nil
+        for _, line := range strings.Split(string(raw), "\n") </span><span class="cov8" title="1">{
+                r.parseLine(strings.TrimSuffix(line, "\r"))
+        }</span>
+}
+
+// Обычные значения сохраняем как раньше; специальные — в JSON-массиве,
+// чтобы запятые, пробелы, пустые строки и переводы строк не терялись.
+func encodeParts(parts []string) string <span class="cov8" title="1">{
+        for _, v := range parts </span><span class="cov8" title="1">{
+                if v == "" || strings.TrimSpace(v) != v || strings.ContainsAny(v, ",\r\n") || strings.HasPrefix(v, "[") </span><span class="cov8" title="1">{
+                        raw, _ := json.Marshal(parts)
+                        return string(raw)
+                }</span>
+        }
+        <span class="cov8" title="1">return strings.Join(parts, ",")</span>
+}
+
+func decodeParts(text string) ([]string, bool) <span class="cov8" title="1">{
+        if text == "" </span><span class="cov8" title="1">{
+                return nil, true
+        }</span>
+        <span class="cov8" title="1">if strings.HasPrefix(text, "[") </span><span class="cov8" title="1">{
+                var items []string
+                if json.Unmarshal([]byte(text), &amp;items) == nil </span><span class="cov8" title="1">{
+                        return items, true
+                }</span>
+                <span class="cov8" title="1">return nil, false</span>
+        }
+        <span class="cov8" title="1">return strings.Split(text, ","), true</span>
+}
+
+func (r *Registry) parseLine(line string) <span class="cov8" title="1">{
+        if line == "" </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">parts := strings.SplitN(line, ":", 2)
+        if len(parts) != 2 </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">left := strings.TrimSpace(parts[0])
+        right := strings.TrimSpace(parts[1])
+        if len(left) &lt; 3 || left[1] != '_' </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">typ := left[0]
+        name := left[2:]
+
+        items, ok := decodeParts(right)
+        if !ok || (typ == 'H' &amp;&amp; len(items)%2 != 0) </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">e := r.GetOrCreate(name, typ)
+        if e == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">if typ == 'H' </span><span class="cov8" title="1">{
+                for i := 0; i &lt; len(items); i += 2 </span><span class="cov8" title="1">{
+                        e.Hash.Insert(items[i], items[i+1])
+                }</span>
+                <span class="cov8" title="1">return</span>
+        }
+        <span class="cov8" title="1">for _, val := range items </span><span class="cov8" title="1">{
+                switch typ </span>{
+                case 'M':<span class="cov8" title="1">
+                        e.Arr.Push(val)</span>
+                case 'F':<span class="cov8" title="1">
+                        e.Fwd.Push(val)</span>
+                case 'L':<span class="cov8" title="1">
+                        e.Dbl.Push(val)</span>
+                case 'S':<span class="cov8" title="1">
+                        e.Stk.Push(val)</span>
+                case 'Q':<span class="cov8" title="1">
+                        e.Que.Push(val)</span>
+                }
+        }
+}
+
+func (r *Registry) PrintAll() <span class="cov8" title="1">{
+        for _, e := range r.entries </span><span class="cov8" title="1">{
+                fmt.Printf("%c_%s : ", e.Type, e.Name)
+                switch e.Type </span>{
+                case 'M':<span class="cov8" title="1">
+                        e.Arr.Print()</span>
+                case 'F':<span class="cov8" title="1">
+                        e.Fwd.Print()</span>
+                case 'L':<span class="cov8" title="1">
+                        e.Dbl.Print()</span>
+                case 'S':<span class="cov8" title="1">
+                        e.Stk.Print()</span>
+                case 'Q':<span class="cov8" title="1">
+                        e.Que.Print()</span>
+                case 'H':<span class="cov8" title="1">
+                        printHash(e.Hash)</span>
+                }
+        }
+}
+
+func printHash(h *HashTable) <span class="cov8" title="1">{
+        for _, item := range h.table </span><span class="cov8" title="1">{
+                if item.state == 1 </span><span class="cov8" title="1">{
+                        fmt.Printf("%s=%s ", item.key, item.value)
+                }</span>
+        }
+        <span class="cov8" title="1">fmt.Println()</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package main
+
+import "fmt"
+
+type SNode struct {
+        Data string
+        Next *SNode
+}
+
+type SList struct {
+        Head *SNode
+        Tail *SNode
+        Size int
+}
+
+func (l *SList) Push(val string) <span class="cov8" title="1">{ // добавление в конец
+        n := &amp;SNode{Data: val}
+        if l.Head == nil </span><span class="cov8" title="1">{
+                l.Head = n
+                l.Tail = n
+        }</span> else<span class="cov8" title="1"> {
+                l.Tail.Next = n
+                l.Tail = n
+        }</span>
+        <span class="cov8" title="1">l.Size++</span>
+}
+
+func (l *SList) AddHead(val string) <span class="cov8" title="1">{ // добавление в начало
+        n := &amp;SNode{Data: val, Next: l.Head}
+        l.Head = n
+        if l.Tail == nil </span><span class="cov8" title="1">{
+                l.Tail = n
+        }</span>
+        <span class="cov8" title="1">l.Size++</span>
+}
+
+func (l *SList) InsertAfterValue(val, newVal string) <span class="cov8" title="1">{ // добавление после значения
+        cur := l.Head
+        for cur != nil &amp;&amp; cur.Data != val </span><span class="cov8" title="1">{
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">if cur == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">n := &amp;SNode{Data: newVal, Next: cur.Next}
+        cur.Next = n
+        if cur == l.Tail </span><span class="cov8" title="1">{ // если вставляли после хвоста, обновляем хвост
+                l.Tail = n
+        }</span>
+        <span class="cov8" title="1">l.Size++</span>
+}
+
+func (l *SList) InsertBeforeValue(val, newVal string) <span class="cov8" title="1">{ // добавление перед значением
+        if l.Head == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">if l.Head.Data == val </span><span class="cov8" title="1">{ // если значение в голове, вставляем в начало
+                l.AddHead(newVal)
+                return
+        }</span>
+
+        <span class="cov8" title="1">cur := l.Head
+        for cur.Next != nil &amp;&amp; cur.Next.Data != val </span><span class="cov8" title="1">{
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">if cur.Next != nil </span><span class="cov8" title="1">{
+                n := &amp;SNode{Data: newVal, Next: cur.Next}
+                cur.Next = n
+                l.Size++
+        }</span>
+}
+
+func (l *SList) RemoveHead() <span class="cov8" title="1">{ // удаление из начала
+        if l.Head == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">l.Head = l.Head.Next
+        if l.Head == nil </span><span class="cov8" title="1">{
+                l.Tail = nil
+        }</span>
+        <span class="cov8" title="1">l.Size--</span>
+}
+
+func (l *SList) RemoveTail() <span class="cov8" title="1">{ //  удаление из конца
+        if l.Head == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">if l.Head == l.Tail </span><span class="cov8" title="1">{
+                l.Head = nil
+                l.Tail = nil
+                l.Size--
+                return
+        }</span>
+        <span class="cov8" title="1">cur := l.Head
+        for cur.Next != l.Tail </span><span class="cov8" title="1">{
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">cur.Next = nil
+        l.Tail = cur
+        l.Size--</span>
+}
+
+func (l *SList) RemoveValue(val string) <span class="cov8" title="1">{ // удаление первого вхождения
+        if l.Head == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">if l.Head.Data == val </span><span class="cov8" title="1">{
+                l.RemoveHead()
+                return
+        }</span>
+        <span class="cov8" title="1">cur := l.Head
+        for cur.Next != nil &amp;&amp; cur.Next.Data != val </span><span class="cov8" title="1">{
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">if cur.Next != nil </span><span class="cov8" title="1">{
+                if cur.Next == l.Tail </span><span class="cov8" title="1">{
+                        l.Tail = cur
+                }</span>
+                <span class="cov8" title="1">cur.Next = cur.Next.Next
+                l.Size--</span>
+        }
+}
+
+func (l *SList) RemoveBeforeValue(val string) <span class="cov8" title="1">{ // удаление перед значением
+        if l.Head == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">var prevPrev, prev *SNode // узел перед удаляемым и сам удаляемый
+        cur := l.Head             // узел с искомым значением
+
+        for cur != nil &amp;&amp; cur.Data != val </span><span class="cov8" title="1">{
+                prevPrev = prev
+                prev = cur
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">if cur == nil || prev == nil </span><span class="cov8" title="1">{
+                return // значение не найдено или стоит в голове — перед ним никого нет
+        }</span>
+
+        <span class="cov8" title="1">if prevPrev != nil </span><span class="cov8" title="1">{
+                prevPrev.Next = cur // перекидываем ссылку через удаляемый
+        }</span> else<span class="cov8" title="1"> {
+                l.Head = cur // удаляли голову — обновляем голову
+        }</span>
+        <span class="cov8" title="1">l.Size--</span>
+}
+
+func (l *SList) RemoveAfterValue(val string) <span class="cov8" title="1">{ // удаление после значения
+        cur := l.Head
+        for cur != nil &amp;&amp; cur.Data != val </span><span class="cov8" title="1">{ // ищем узел с искомым значением
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">if cur == nil || cur.Next == nil </span><span class="cov8" title="1">{
+                return // не найдено или после него никого нет
+        }</span>
+
+        <span class="cov8" title="1">if cur.Next == l.Tail </span><span class="cov8" title="1">{ // удаляли хвост — обновляем хвост
+                l.Tail = cur
+        }</span>
+        <span class="cov8" title="1">cur.Next = cur.Next.Next
+        l.Size--</span>
+}
+
+func (l *SList) Search(val string) int <span class="cov8" title="1">{ // поиск по значению
+        cur := l.Head
+        idx := 0
+        for cur != nil </span><span class="cov8" title="1">{
+                if cur.Data == val </span><span class="cov8" title="1">{
+                        return idx
+                }</span>
+                <span class="cov8" title="1">cur = cur.Next
+                idx++</span>
+        }
+        <span class="cov8" title="1">return -1</span>
+}
+
+func (l *SList) Print() <span class="cov8" title="1">{
+        cur := l.Head
+        for cur != nil </span><span class="cov8" title="1">{
+                fmt.Printf("%s ", cur.Data)
+                cur = cur.Next
+        }</span>
+        <span class="cov8" title="1">fmt.Println()</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package main
+
+import "fmt"
+
+type Stack struct {
+        data []string
+}
+
+func (s *Stack) Push(val string) <span class="cov8" title="1">{ // добавление на вершину
+        s.data = append(s.data, val)
+}</span>
+
+func (s *Stack) Pop() <span class="cov8" title="1">{ // удаление с вершины
+        if len(s.data) == 0 </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">s.data = s.data[:len(s.data)-1]</span>
+}
+
+func (s *Stack) Peek() (string, bool) <span class="cov8" title="1">{ // просмотр вершины
+        if len(s.data) == 0 </span><span class="cov8" title="1">{
+                return "", false
+        }</span>
+        <span class="cov8" title="1">return s.data[len(s.data)-1], true</span>
+}
+
+func (s *Stack) Print() <span class="cov8" title="1">{
+        // выводим от вершины к дну
+        for i := len(s.data) - 1; i &gt;= 0; i-- </span><span class="cov8" title="1">{
+                fmt.Printf("%s ", s.data[i])
+        }</span>
+        <span class="cov8" title="1">fmt.Println()</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>

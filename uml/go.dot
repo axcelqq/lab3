@@ -1,0 +1,20 @@
+digraph UML {
+graph [rankdir=TB,bgcolor="white",nodesep=.23,ranksep=.5,pad=.1]
+node [shape=record,fontname="DejaVu Sans",fontsize=10,color="#26374a",style=filled,fillcolor="#f4f7fa"]
+edge [color="#26374a",fontsize=9]
+Structures [label="{Structures|+ Array, SList, DList\l+ Stack, Queue, Hash, Tree\l}"]
+Array [label="{Array|- data, size\l|+ AddEnd(), Insert(), Get()\l+ Replace(), Remove(), Values()\l}"]
+SList [label="{SList|- head, tail, size\l|+ AddHead(), AddTail()\l+ RemoveByValue(), Search()\l+ Values()\l}"]
+DList [label="{DList|- head, tail, size\l|+ AddHead(), AddTail()\l+ RemoveByValue(), Search()\l+ Backward()\l}"]
+Stack [label="{Stack|- list : SList\l|+ Push(), Pop(), Peek()\l+ Size(), Values()\l}"]
+Queue [label="{Queue|- list : SList\l|+ Push(), Pop(), Front()\l+ Size(), Values()\l}"]
+Hash [label="{HashTable|- table, size, method\l- collisions\l|+ Insert(), Search(), Get()\l+ Remove(), Collisions()\l}"]
+Tree [label="{CompleteBinaryTree|- root, size\l|+ Insert(), Search(), Remove()\l+ IsComplete(), Clear()\l+ PreOrder(), InOrder(), PostOrder()\l}"]
+Structures -> {Array SList DList Stack Queue Hash Tree} [dir=both,arrowtail=diamond,arrowhead=none]
+Stack -> SList [dir=both,arrowtail=diamond,arrowhead=none,constraint=true]
+Queue -> SList [dir=both,arrowtail=diamond,arrowhead=none,constraint=true]
+{rank=same; Array DList Hash}
+{rank=same; Stack Queue Tree}
+{rank=same; SList}
+Array -> Stack [style=invis]; DList -> Queue [style=invis]; Hash -> Tree [style=invis]
+}

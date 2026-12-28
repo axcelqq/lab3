@@ -1,0 +1,68 @@
+ASan + UBSan; leak detection disabled because LeakSanitizer cannot run under the workspace tracer.
+Дерево(по уровням): [d, b, f, a, c, e, g]
+Pre-order: [ d b a c f e g ]
+In-order: [ a b c d e f g ]
+Post-order: [ a c b e g f d ]
+M[0] = b
+len = 2
+M_m : b c 
+index = 1
+len = 4
+F_f : [0]=b [1]=x [2]=y [3]=a 
+index = 1
+len = 4
+L_l : b x y a 
+L_l : a y x b 
+top = b
+len = 2
+S_s : b a 
+front = a
+len = 2
+Q_q : a b 
+H[a] = b
+len = 1
+H_h : size=1 collisions=0
+TRUE
+TRUE
+TRUE
+Pre-order: [ d b f ]
+In-order: [ b d f ]
+Post-order: [ b f d ]
+Дерево(по уровням): [d, b, f]
+T_t : Дерево(по уровням): [d, b, f]
+H_h : size=1 collisions=0
+Q_q : b 
+S_s : a 
+L_l : 
+F_f : [0]=y 
+M_m : b 
+saved
+loaded
+=== Команды ===
+Массив   (M): MPUSH <имя> v | MPUSHAT <имя> i v | MDEL <имя> i | MSET <имя> i v
+              MGET <имя> i | MLEN <имя> | MPRINT <имя>
+Список   (F): FPUSH <имя> v | FADDH <имя> v | FDEL <имя> v | FDELH <имя> | FDELT <имя>
+              FGET <имя> v | FLEN <имя> | FPRINT <имя>
+Список   (L): LPUSH <имя> v | LADDH <имя> v | LDEL <имя> v | LDELH <имя> | LDELT <имя>
+              LADDAH <имя> v | LADDBF <имя> v | LDELBEFORE <имя> v | LDELAFTER <имя> v
+              LGET <имя> v | LLEN <имя> | LPRINT <имя> | LPRINTB <имя>
+Стек     (S): SPUSH <имя> v | SPOP <имя> | SPEEK <имя> | SLEN <имя> | SPRINT <имя>
+Очередь  (Q): QPUSH <имя> v | QPOP <имя> | QPEEK <имя> | QLEN <имя> | QPRINT <имя>
+Хеш-таб  (H): HPUT <имя> k v | HGET <имя> k | HDEL <имя> k | HLEN <имя> | HPRINT <имя>
+Дерево   (T): TINSERT <имя> v | TGET <имя> v | TCHECK <имя>
+              TPRE <имя> | TIN <имя> | TPOST <имя> | TPRINT <имя>
+Общие       : PRINT | SAVE | LOAD | HELP | EXIT
+ERROR: unknown command 'INVALID'
+ERROR: name 'h' already used for another type
+ERROR: array 'missing' not found
+ERROR: forward list 'missing' not found
+ERROR: doubly list 'missing' not found
+ERROR: stack 'missing' not found
+ERROR: queue 'missing' not found
+ERROR: hash table 'missing' not found
+ERROR: tree 'missing' not found
+ERROR: name 'm' already used for another type
+ERROR: cannot save
+Введите HELP для списка команд, EXIT для выхода
+> > > All 6 test groups passed
+Exit status: 0

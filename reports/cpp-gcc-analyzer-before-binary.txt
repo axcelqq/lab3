@@ -1,0 +1,344 @@
+GCC static analysis (-fanalyzer), production sources
+=== array.cpp ===
+=== slist.cpp ===
+=== dlist.cpp ===
+=== stack.cpp ===
+=== queue.cpp ===
+=== hash_table.cpp ===
+=== complete_binary_tree.cpp ===
+In member function ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’:
+cc1plus: warning: use of uninitialized value ‘<unknown>’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 1-2
+    |
+    |/usr/include/c++/14/bits/stl_deque.h:575:7:
+    |  575 |       _Map_alloc_type
+    |      |       ^~~~~~~~~~~~~~~
+    |      |       |
+    |      |       (1) region created on stack here
+    |      |       (2) capacity: 8 bytes
+    |
+  ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: event 3
+    |
+    |cc1plus:
+    | (3): use of uninitialized value ‘<unknown>’ here
+    |
+cc1plus: warning: use of uninitialized value ‘<unknown>’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  ‘std::_Deque_base<_Tp, _Alloc>::_Map_pointer std::_Deque_base<_Tp, _Alloc>::_M_allocate_map(std::size_t) [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 1-2
+    |
+    |  594 |       _M_allocate_map(size_t __n)
+    |      |       ^~~~~~~~~~~~~~~
+    |      |       |
+    |      |       (1) entry to ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’
+    |  595 |       {
+    |  596 |         _Map_alloc_type __map_alloc = _M_get_map_allocator();
+    |      |                         ~~~~~~~~~~~
+    |      |                         |
+    |      |                         (2) calling ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_get_map_allocator’ from ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’
+    |
+    +--> ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 3-5
+           |
+           |  575 |       _Map_alloc_type
+           |      |       ~~~~~~~~~~~~~~~
+           |      |       |
+           |      |       (4) region created on stack here
+           |      |       (5) capacity: 8 bytes
+           |  576 |       _M_get_map_allocator() const _GLIBCXX_NOEXCEPT
+           |      |       ^~~~~~~~~~~~~~~~~~~~
+           |      |       |
+           |      |       (3) entry to ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_get_map_allocator’
+           |
+         ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: event 6
+           |
+           |cc1plus:
+           | (6): use of uninitialized value ‘<unknown>’ here
+           |
+cc1plus: warning: use of uninitialized value ‘<unknown>’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  ‘void std::_Deque_base<_Tp, _Alloc>::_M_deallocate_map(_Map_pointer, std::size_t) [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 1-2
+    |
+    |  601 |       _M_deallocate_map(_Map_pointer __p, size_t __n) _GLIBCXX_NOEXCEPT
+    |      |       ^~~~~~~~~~~~~~~~~
+    |      |       |
+    |      |       (1) entry to ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_deallocate_map’
+    |  602 |       {
+    |  603 |         _Map_alloc_type __map_alloc = _M_get_map_allocator();
+    |      |                         ~~~~~~~~~~~
+    |      |                         |
+    |      |                         (2) calling ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_get_map_allocator’ from ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_deallocate_map’
+    |
+    +--> ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 3-5
+           |
+           |  575 |       _Map_alloc_type
+           |      |       ~~~~~~~~~~~~~~~
+           |      |       |
+           |      |       (4) region created on stack here
+           |      |       (5) capacity: 8 bytes
+           |  576 |       _M_get_map_allocator() const _GLIBCXX_NOEXCEPT
+           |      |       ^~~~~~~~~~~~~~~~~~~~
+           |      |       |
+           |      |       (3) entry to ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_get_map_allocator’
+           |
+         ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: event 6
+           |
+           |cc1plus:
+           | (6): use of uninitialized value ‘<unknown>’ here
+           |
+cc1plus: warning: use of uninitialized value ‘<unknown>’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  ‘void std::deque<_Tp, _Alloc>::_M_reallocate_map(size_type, bool) [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 1-4
+    |
+    |/usr/include/c++/14/bits/deque.tcc:934:5:
+    |  934 |     deque<_Tp, _Alloc>::
+    |      |     ^~~~~~~~~~~~~~~~~~
+    |      |     |
+    |      |     (1) entry to ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reallocate_map’
+    |......
+    |  942 |       if (this->_M_impl._M_map_size > 2 * __new_num_nodes)
+    |      |       ~~
+    |      |       |
+    |      |       (2) following ‘false’ branch...
+    |......
+    |  958 |           size_type __new_map_size = this->_M_impl._M_map_size
+    |      |                                      ~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                                                    |
+    |      |                                                    (3) ...to here
+    |......
+    |  962 |           _Map_pointer __new_map = this->_M_allocate_map(__new_map_size);
+    |      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                                                         |
+    |      |                                                         (4) calling ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’ from ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reallocate_map’
+    |
+    +--> ‘std::_Deque_base<_Tp, _Alloc>::_Map_pointer std::_Deque_base<_Tp, _Alloc>::_M_allocate_map(std::size_t) [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 5-6
+           |
+           |/usr/include/c++/14/bits/stl_deque.h:594:7:
+           |  594 |       _M_allocate_map(size_t __n)
+           |      |       ^~~~~~~~~~~~~~~
+           |      |       |
+           |      |       (5) entry to ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’
+           |  595 |       {
+           |  596 |         _Map_alloc_type __map_alloc = _M_get_map_allocator();
+           |      |                         ~~~~~~~~~~~
+           |      |                         |
+           |      |                         (6) calling ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_get_map_allocator’ from ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’
+           |
+           +--> ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 7-9
+                  |
+                  |  575 |       _Map_alloc_type
+                  |      |       ~~~~~~~~~~~~~~~
+                  |      |       |
+                  |      |       (8) region created on stack here
+                  |      |       (9) capacity: 8 bytes
+                  |  576 |       _M_get_map_allocator() const _GLIBCXX_NOEXCEPT
+                  |      |       ^~~~~~~~~~~~~~~~~~~~
+                  |      |       |
+                  |      |       (7) entry to ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_get_map_allocator’
+                  |
+                ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: event 10
+                  |
+                  |cc1plus:
+                  | (10): use of uninitialized value ‘<unknown>’ here
+                  |
+cc1plus: warning: use of uninitialized value ‘<unknown>’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  ‘void std::deque<_Tp, _Alloc>::_M_reserve_map_at_back(size_type) [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 1-4
+    |
+    | 2172 |       _M_reserve_map_at_back(size_type __nodes_to_add = 1)
+    |      |       ^~~~~~~~~~~~~~~~~~~~~~
+    |      |       |
+    |      |       (1) entry to ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reserve_map_at_back’
+    | 2173 |       {
+    | 2174 |         if (__nodes_to_add + 1 > this->_M_impl._M_map_size
+    |      |         ~~
+    |      |         |
+    |      |         (2) following ‘true’ branch...
+    | 2175 |             - (this->_M_impl._M_finish._M_node - this->_M_impl._M_map))
+    | 2176 |           _M_reallocate_map(__nodes_to_add, false);
+    |      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                            |
+    |      |                            (3) ...to here
+    |      |                            (4) calling ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reallocate_map’ from ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reserve_map_at_back’
+    |
+    +--> ‘void std::deque<_Tp, _Alloc>::_M_reallocate_map(size_type, bool) [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 5-8
+           |
+           |/usr/include/c++/14/bits/deque.tcc:934:5:
+           |  934 |     deque<_Tp, _Alloc>::
+           |      |     ^~~~~~~~~~~~~~~~~~
+           |      |     |
+           |      |     (5) entry to ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reallocate_map’
+           |......
+           |  942 |       if (this->_M_impl._M_map_size > 2 * __new_num_nodes)
+           |      |       ~~
+           |      |       |
+           |      |       (6) following ‘false’ branch...
+           |......
+           |  958 |           size_type __new_map_size = this->_M_impl._M_map_size
+           |      |                                      ~~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |                                                    |
+           |      |                                                    (7) ...to here
+           |......
+           |  962 |           _Map_pointer __new_map = this->_M_allocate_map(__new_map_size);
+           |      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |                                                         |
+           |      |                                                         (8) calling ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’ from ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reallocate_map’
+           |
+           +--> ‘std::_Deque_base<_Tp, _Alloc>::_Map_pointer std::_Deque_base<_Tp, _Alloc>::_M_allocate_map(std::size_t) [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 9-10
+                  |
+                  |/usr/include/c++/14/bits/stl_deque.h:594:7:
+                  |  594 |       _M_allocate_map(size_t __n)
+                  |      |       ^~~~~~~~~~~~~~~
+                  |      |       |
+                  |      |       (9) entry to ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’
+                  |  595 |       {
+                  |  596 |         _Map_alloc_type __map_alloc = _M_get_map_allocator();
+                  |      |                         ~~~~~~~~~~~
+                  |      |                         |
+                  |      |                         (10) calling ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_get_map_allocator’ from ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’
+                  |
+                  +--> ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 11-13
+                         |
+                         |  575 |       _Map_alloc_type
+                         |      |       ~~~~~~~~~~~~~~~
+                         |      |       |
+                         |      |       (12) region created on stack here
+                         |      |       (13) capacity: 8 bytes
+                         |  576 |       _M_get_map_allocator() const _GLIBCXX_NOEXCEPT
+                         |      |       ^~~~~~~~~~~~~~~~~~~~
+                         |      |       |
+                         |      |       (11) entry to ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_get_map_allocator’
+                         |
+                       ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: event 14
+                         |
+                         |cc1plus:
+                         | (14): use of uninitialized value ‘<unknown>’ here
+                         |
+cc1plus: warning: use of uninitialized value ‘<unknown>’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  ‘void std::_Deque_base<_Tp, _Alloc>::_M_initialize_map(std::size_t) [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: event 1
+    |
+    |  646 |       this->_M_impl._M_map = _M_allocate_map(this->_M_impl._M_map_size);
+    |      |                              ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                                             |
+    |      |                                             (1) calling ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’ from ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_initialize_map’
+    |
+    +--> ‘std::_Deque_base<_Tp, _Alloc>::_Map_pointer std::_Deque_base<_Tp, _Alloc>::_M_allocate_map(std::size_t) [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 2-3
+           |
+           |  594 |       _M_allocate_map(size_t __n)
+           |      |       ^~~~~~~~~~~~~~~
+           |      |       |
+           |      |       (2) entry to ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’
+           |  595 |       {
+           |  596 |         _Map_alloc_type __map_alloc = _M_get_map_allocator();
+           |      |                         ~~~~~~~~~~~
+           |      |                         |
+           |      |                         (3) calling ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_get_map_allocator’ from ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’
+           |
+           +--> ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 4-6
+                  |
+                  |  575 |       _Map_alloc_type
+                  |      |       ~~~~~~~~~~~~~~~
+                  |      |       |
+                  |      |       (5) region created on stack here
+                  |      |       (6) capacity: 8 bytes
+                  |  576 |       _M_get_map_allocator() const _GLIBCXX_NOEXCEPT
+                  |      |       ^~~~~~~~~~~~~~~~~~~~
+                  |      |       |
+                  |      |       (4) entry to ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_get_map_allocator’
+                  |
+                ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: event 7
+                  |
+                  |cc1plus:
+                  | (7): use of uninitialized value ‘<unknown>’ here
+                  |
+cc1plus: warning: use of uninitialized value ‘<unknown>’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  ‘void std::deque<_Tp, _Alloc>::_M_push_back_aux(_Args&& ...) [with _Args = {CompleteBinaryTree::Node* const&}; _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 1-6
+    |
+    |/usr/include/c++/14/bits/deque.tcc:484:7:
+    |  484 |       deque<_Tp, _Alloc>::
+    |      |       ^~~~~~~~~~~~~~~~~~
+    |      |       |
+    |      |       (1) entry to ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_push_back_aux<CompleteBinaryTree::Node* const&>’
+    |......
+    |  492 |         if (size() == max_size())
+    |      |         ~~  ~~~~~~
+    |      |         |       |
+    |      |         |       (2) calling ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::size’ from ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_push_back_aux<CompleteBinaryTree::Node* const&>’
+    |      |         |       (3) returning to ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_push_back_aux<CompleteBinaryTree::Node* const&>’ from ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::size’
+    |      |         (4) following ‘false’ branch...
+    |......
+    |  496 |         _M_reserve_map_at_back();
+    |      |         ~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                               |
+    |      |                               (5) ...to here
+    |      |                               (6) calling ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reserve_map_at_back’ from ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_push_back_aux<CompleteBinaryTree::Node* const&>’
+    |
+    +--> ‘void std::deque<_Tp, _Alloc>::_M_reserve_map_at_back(size_type) [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 7-10
+           |
+           |/usr/include/c++/14/bits/stl_deque.h:2172:7:
+           | 2172 |       _M_reserve_map_at_back(size_type __nodes_to_add = 1)
+           |      |       ^~~~~~~~~~~~~~~~~~~~~~
+           |      |       |
+           |      |       (7) entry to ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reserve_map_at_back’
+           | 2173 |       {
+           | 2174 |         if (__nodes_to_add + 1 > this->_M_impl._M_map_size
+           |      |         ~~
+           |      |         |
+           |      |         (8) following ‘true’ branch...
+           | 2175 |             - (this->_M_impl._M_finish._M_node - this->_M_impl._M_map))
+           | 2176 |           _M_reallocate_map(__nodes_to_add, false);
+           |      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |                            |
+           |      |                            (9) ...to here
+           |      |                            (10) calling ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reallocate_map’ from ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reserve_map_at_back’
+           |
+           +--> ‘void std::deque<_Tp, _Alloc>::_M_reallocate_map(size_type, bool) [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 11-14
+                  |
+                  |/usr/include/c++/14/bits/deque.tcc:934:5:
+                  |  934 |     deque<_Tp, _Alloc>::
+                  |      |     ^~~~~~~~~~~~~~~~~~
+                  |      |     |
+                  |      |     (11) entry to ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reallocate_map’
+                  |......
+                  |  942 |       if (this->_M_impl._M_map_size > 2 * __new_num_nodes)
+                  |      |       ~~
+                  |      |       |
+                  |      |       (12) following ‘false’ branch...
+                  |......
+                  |  958 |           size_type __new_map_size = this->_M_impl._M_map_size
+                  |      |                                      ~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |                                                    |
+                  |      |                                                    (13) ...to here
+                  |......
+                  |  962 |           _Map_pointer __new_map = this->_M_allocate_map(__new_map_size);
+                  |      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |                                                         |
+                  |      |                                                         (14) calling ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’ from ‘std::deque<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_reallocate_map’
+                  |
+                  +--> ‘std::_Deque_base<_Tp, _Alloc>::_Map_pointer std::_Deque_base<_Tp, _Alloc>::_M_allocate_map(std::size_t) [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 15-16
+                         |
+                         |/usr/include/c++/14/bits/stl_deque.h:594:7:
+                         |  594 |       _M_allocate_map(size_t __n)
+                         |      |       ^~~~~~~~~~~~~~~
+                         |      |       |
+                         |      |       (15) entry to ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’
+                         |  595 |       {
+                         |  596 |         _Map_alloc_type __map_alloc = _M_get_map_allocator();
+                         |      |                         ~~~~~~~~~~~
+                         |      |                         |
+                         |      |                         (16) calling ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_get_map_allocator’ from ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_allocate_map’
+                         |
+                         +--> ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: events 17-19
+                                |
+                                |  575 |       _Map_alloc_type
+                                |      |       ~~~~~~~~~~~~~~~
+                                |      |       |
+                                |      |       (18) region created on stack here
+                                |      |       (19) capacity: 8 bytes
+                                |  576 |       _M_get_map_allocator() const _GLIBCXX_NOEXCEPT
+                                |      |       ^~~~~~~~~~~~~~~~~~~~
+                                |      |       |
+                                |      |       (17) entry to ‘std::_Deque_base<CompleteBinaryTree::Node*, std::allocator<CompleteBinaryTree::Node*> >::_M_get_map_allocator’
+                                |
+                              ‘std::_Deque_base<_Tp, _Alloc>::_Map_alloc_type std::_Deque_base<_Tp, _Alloc>::_M_get_map_allocator() const [with _Tp = CompleteBinaryTree::Node*; _Alloc = std::allocator<CompleteBinaryTree::Node*>]’: event 20
+                                |
+                                |cc1plus:
+                                | (20): use of uninitialized value ‘<unknown>’ here
+                                |
+=== registry.cpp ===
+=== storage.cpp ===
+=== main.cpp ===
